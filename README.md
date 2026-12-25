@@ -124,9 +124,19 @@ Run it in the conversation where the work happened. If you switched chats, paste
 
 The skill uses the prompt and evidence available in the session. If an agent missed a clear instruction, the lesson focuses on verifying it. If you only discovered a requirement later, it helps you ask a better discovery question. A code diff alone cannot show how much time you might have saved.
 
+## Switching chats midway?
+
+Before coding, ask Diff Mentor for a starting note.
+
+```text
+$diff-mentor Make a starting note for my next chat. My brief is “Let people edit yesterday’s entry.” I already wrote a test for saving today’s entry.
+```
+
+Copy the note into the next chat along with any relevant before screenshots or files. After the edits, ask “Compare this note with the result. What did my follow-ups clarify?” A note records the starting revision and flags relevant work outside it. It's a summary, so keep the original files if you need an exact comparison.
+
 ## What gets installed
 
-[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a habit tracker, cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. The skill includes no executable hooks, tracking or background service.
+[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a habit tracker, cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. [Comparison guidance](diff-mentor/references/comparisons.md) covers Git history and switching chats. The skill includes no executable hooks, tracking or background service.
 
 ## Help improve the lessons
 
