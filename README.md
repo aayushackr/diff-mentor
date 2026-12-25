@@ -8,10 +8,11 @@ You asked for a better app. Three messages later, the agent finally fixed the pr
 
 ## Practice in your browser
 
-[Download the project ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html) in a browser. You can try three examples without an account or installation.
+[Download the project ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html) in a browser. You can try four examples without an account or installation.
 
 - Change the quantity in a cart and watch the subtotal.
 - Make an older search reply arrive last.
+- Test how spaces and capital letters affect a book search.
 - Check one day in a habit tracker and watch what happens to the next day.
 
 Choose **Try the fix** to replay the same actions. Write your prompt, compare it with an example and check it yourself. Choose **Revise my draft** and compare again to see your two attempts together. The page keeps drafts in memory until you close or reload it.
@@ -117,6 +118,7 @@ Run it in the conversation where the work happened. If you switched chats, paste
 | What you want to learn | Try this after `$diff-mentor` or `/diff-mentor` |
 | --- | --- |
 | Learn from a whole build | Compare the first working version with the final app. What question about the main workflow would have changed the design? |
+| Learn to isolate two causes | Matching demo. Why did the first search fix help even though the original example still failed? |
 | Replay several attempts | Replay the last three commits from HEAD~3 to HEAD. Which follow-up narrowed the problem? Show the same example at each step. |
 | Describe a symptom | Compare HEAD with my working changes. Which detail in my follow-up clarified the bug? Explain it simply. |
 | Get a technical lesson | Compare the last commit with its parent. I know caching. Which edge case should I ask the agent to test next time? |
@@ -138,7 +140,7 @@ Copy the note into the next chat along with any relevant before screenshots or f
 
 ## What gets installed
 
-[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a habit tracker, cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. [Comparison guidance](diff-mentor/references/comparisons.md) covers Git history and switching chats. The skill includes no executable hooks, tracking or background service.
+[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a habit tracker, cart persistence, basket totals, title matching, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. [Comparison guidance](diff-mentor/references/comparisons.md) covers Git history and switching chats. The skill includes no executable hooks, tracking or background service.
 
 ## Reviewing a change from someone else
 

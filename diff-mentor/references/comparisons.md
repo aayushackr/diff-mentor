@@ -25,7 +25,7 @@ Start with the supplied patch or local snapshots. For a requested PR, use only i
 
 - Compare two named snapshots directly. For a PR, use its patch or compare the head to its merge base with the target. A target branch may contain unrelated commits.
 - For a session, prefer the captured pre-edit state. For working changes against HEAD, inspect `git status --short` and `git diff --no-ext-diff --no-textconv HEAD`, then read relevant new files separately. For staged-only work, use the index as the endpoint. Check for an unborn branch before assuming HEAD exists.
-- If a file was renamed, follow the old and new names. For large changes, start with a summary and narrow to the relevant workflow. Avoid dumping generated content.
+- If a file was renamed or split, trace the relevant symbol across both paths. Git can show an edited rename as deletion plus addition. Filtering history by the final path alone can hide earlier attempts. For large changes, start with a summary and narrow to the relevant workflow. Avoid dumping generated content.
 - For an unspecified comparison, inspect recent history and status. Ask one focused question only if competing baselines would change the lesson. If the requested history is unavailable, state the gap and use any supplied evidence.
 
 ## Learn from a whole project
@@ -41,5 +41,7 @@ Help the learner carry the decision into a different project. Give a short fill-
 For multiple attempts, find the smallest example that distinguishes the competing interpretations. Keep its inputs fixed. Inspect relevant intermediate changes inside the requested range, not just the endpoint diff. For a linear Git range use `git log --reverse --format=%h START..FINISH -- path` and read the relevant patches. Check whether START is an ancestor first. For diverged branches or a history with merges, use the supplied sequence or compare supported snapshots without claiming a single order of attempts. Keep uncommitted changes outside a named commit range.
 
 Show the starting behavior, the decisive intermediate attempt and the outcome in a compact comparison. Cite a symbol or short commit for each. Mark values deduced from code as predictions. If no intermediate state is available, compare the endpoints and say which step is unknown. A commit is evidence of a change, not proof that the user prompted it.
+
+If the same example fails at two stages, avoid assuming the intermediate change did nothing. When the example combines two conditions, vary one at a time to explain partial progress. For example, after trimming spaces, " Moon " may match "Moon" while " moon " still fails. Show the second example only when it clarifies a decision. For an advanced learner, turn this into separate acceptance checks and one combined case.
 
 Pick the earliest phrase that would distinguish the desired behavior. If the user supplied follow-ups, quote the useful words and explain what competing interpretation they rule out. Distinguish information available at the start from facts learned later. Show one revised request with a check and give a reusable cue. Integrate these into the lesson once.

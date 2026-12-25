@@ -62,7 +62,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
 <body>
 <header>
   <div class="brand"><span class="mark" aria-hidden="true">−+</span>Diff Mentor</div>
-  <small id="progress" aria-live="polite">0 of 3 compared</small>
+  <small id="progress" aria-live="polite">0 of 4 compared</small>
 </header>
 <main>
   <h1>What would you tell the agent?</h1>
@@ -181,6 +181,44 @@ const cases = [
           get(id).disabled = true;
           render();
         };
+      }
+      render();
+      return render;
+    }
+  },
+  {
+    name: "Title matching",
+    context: "The title Moon is hard to find when the query has spaces around it or uses lowercase letters. Both differences should be accepted.",
+    title: "Why is Moon missing?",
+    task: "Choose a query. Compare the original with the first fix, then see what the final fix changes. The dots show spaces.",
+    original: "Improve search.",
+    hint: "Try changing just the spaces, then just the capitalization. Which combination still fails after the first fix?",
+    checks: ["Name the book and a query that fails.", "Explain which differences to ignore.", "Check each difference alone and both together."],
+    example: "Searching for “ moon ” should find Moon. Ignore spaces around the query and differences in capitalization. Check “ Moon ”, “moon” and “ moon ” separately.",
+    why: "The combined example fails even after trimming spaces. Testing one difference at a time shows exactly what the first fix achieved.",
+    term: "Go deeper · Normalization",
+    technical: "Normalization gives inputs a consistent form for comparison. Ignoring case and outer spaces does not fix misspellings. For product codes, ask whether punctuation or case is meaningful before changing it.",
+    extension: "Keep the original title for display. Test that a misspelled query like “moom” still gives no match.",
+    view: '<strong>In the catalog · Moon</strong><hr><div class="actions"><button id="space">·Moon·</button><button id="lower">moon</button><button id="both">·moon·</button></div><hr><div class="row"><span>Original</span><strong id="before"></strong></div><div class="row"><span>Trim spaces</span><strong id="middle"></strong></div><div class="row"><span>Trim and ignore case</span><strong id="after"></strong></div><div id="outcome" aria-live="polite"></div>',
+    setup() {
+      let selected = "both";
+      const queries = {space:" Moon ", lower:"moon", both:" moon "};
+      function render() {
+        for (const id of Object.keys(queries)) {
+          get(id).setAttribute("aria-pressed", String(selected === id));
+        }
+        const query = queries[selected];
+        const title = "Moon";
+        get("before").textContent = title.includes(query) ? "Match" : "Miss";
+        get("middle").textContent = title.includes(query.trim()) ? "Match" : "Miss";
+        const match = title.toLowerCase().includes(query.trim().toLowerCase());
+        get("after").textContent = fixed ? (match ? "Match" : "Miss") : "Hidden";
+        get("outcome").textContent = fixed
+          ? "The final fix checks both differences."
+          : "Predict the final result, then try the fix.";
+      }
+      for (const id of Object.keys(queries)) {
+        get(id).onclick = () => { selected = id; render(); };
       }
       render();
       return render;

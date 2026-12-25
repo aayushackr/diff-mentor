@@ -93,3 +93,27 @@ Use this synthetic three-commit example for "replay demo". The quoted messages a
 **Technical extension.** One completion per habit per day can be identified by the habit and the date together. For multiple events per day, such as logging each glass of water, a set of dates loses the number of events. Ask whether a daily count is enough or each event needs a separate time.
 
 **Transfer.** "When I change ___, keep ___ unchanged." A tutoring app has two students in the same lesson. How would you ask the agent to record attendance independently?
+
+## Title matching · isolate two conditions
+
+Use this case for "matching demo" or practice with combined requirements. The messages are illustrative. The results were checked on a small local Git fixture.
+
+**Situation.** A reader searches for `" moon "` with a space at either end. A book named `"Moon"` should appear.
+
+**First request.** "Improve search."
+
+**Follow-up.** "Find Moon even if I type a space, moon, and another space."
+
+**Evidence.** The first version of `find_titles` checked whether the search text appeared in each title. A second version removed spaces at both ends. The final version also compared text without distinguishing upper and lower case.
+
+| Query | Original | Trim spaces | Trim and ignore case |
+| --- | --- | --- | --- |
+| `" Moon "` | Miss | Match | Match |
+| `"moon"` | Miss | Miss | Match |
+| `" moon "` | Miss | Miss | Match |
+
+**Coach.** The combined example still failed after the first change. The first row shows what that change achieved. Ask which differences should matter. Normalization means putting inputs into a consistent form for comparison. Typo correction is a separate decision.
+
+**Example.** "Find the book Moon when I search with extra spaces around the title, different capitalization, or both. Check each variation separately, then try them together."
+
+**Transfer.** A catalog code is saved as `AB-42`. What questions would you ask before treating `ab42` as the same code?
