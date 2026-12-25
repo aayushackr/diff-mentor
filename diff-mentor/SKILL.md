@@ -10,6 +10,7 @@ Help the developer make one better decision the next time they brief a coding ag
 ## Choose the starting point
 
 - **After a change** (default). Use the original request, the project before and after, and any follow-ups. Find one detail that could have changed a decision or a test.
+- **Whole project.** For a build or broad redesign, compare the original brief, first usable version and final behavior where available. Follow the project guidance below. For "project demo" use the fictional habit tracker in [the practice cases](references/practice.md).
 - **Replay.** When asked to replay a sequence, trace the turning point as described below. For "replay demo" use the basket in [the practice cases](references/practice.md) without inspecting the user's files.
 - **Before coding.** If given only a draft, teach from the draft. Identify the most consequential open choice. Offer two plausible readings if helpful. Ask one question that distinguishes them and explain why the answer matters. Where intent is clear, demonstrate a small edit. Mark hypothetical details as examples. Never invent a project history.
 - **Demo or practice without a project.** Read [the practice cases](references/practice.md). Use a single case and its supplied evidence. A demo shows a worked lesson. In practice, present the situation and wait for the learner's attempt before showing a solution.
@@ -31,6 +32,14 @@ Identify which situation the evidence supports:
 - **Clear prompt worked.** Name the phrase that helped and show where else to use that pattern. Avoid manufacturing a flaw.
 
 A diff alone cannot establish the user's knowledge, actual retries, time saved or intent. If the final patch still misses a requirement, explain the gap instead of presenting the patch as the goal.
+
+## Learn from a whole project
+
+Start with what a person tried to do. Group changes by user outcome. For a large range, scan the changed paths first, then inspect the relevant interactions, storage or tests. Follow the user's priorities. Prefer decisions that changed the main workflow or required rework over large amounts of formatting, generated files or dependency churn. If several independent decisions matter, give a short map of them and teach the most consequential one first. Say which parts you sampled.
+
+For a new app, separate the scaffold from the first usable behavior. When the brief is just a product name, show two different products that would both satisfy those words. Use a real follow-up to explain what distinguishes them. A design preference discovered after seeing a prototype belongs in the next iteration unless the user knew it earlier.
+
+Help the learner carry the decision into a different project. Give a short fill-in sentence using their own situation, then change one assumption and show when the lesson stops applying. For example, one completion per habit per day needs a different rule from recording every glass of water. End with one exercise, without repeating the same advice as a generic checklist.
 
 ## Replay the turning point
 

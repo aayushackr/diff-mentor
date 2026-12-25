@@ -88,12 +88,23 @@ Imagine your original request was “Fix my cart.” Your next message explained
 
 </details>
 
+## What if you built an entire app?
+
+Try `$diff-mentor project demo` or `/diff-mentor project demo`. The example starts with “Build a habit tracker.” A daily checklist and a calendar with editable history both fit that request.
+
+The first version remembered one yes/no answer per habit. The next version remembered **which dates** you checked. Here's the sentence that explains the difference.
+
+> If I tick Monday and Tuesday, then undo Monday, Tuesday should stay ticked.
+
+You just described a **data model** in everyday language. The app needs a separate answer for each habit on each date. Now change the goal to counting glasses of water. A tick for Monday tells you that you drank water, but how would you record three glasses?
+
 ## Use your own changes
 
 Run it in the conversation where the work happened. If you switched chats, paste your original request and important follow-ups. You can supply a patch, two snapshots, a pull request or a Git range.
 
 | What you want to learn | Try this after `$diff-mentor` or `/diff-mentor` |
 | --- | --- |
+| Learn from a whole build | Compare the first working version with the final app. What question about the main workflow would have changed the design? |
 | Replay several attempts | Replay the last three commits from HEAD~3 to HEAD. Which follow-up narrowed the problem? Show the same example at each step. |
 | Describe a symptom | Compare HEAD with my working changes. Which detail in my follow-up clarified the bug? Explain it simply. |
 | Get a technical lesson | Compare the last commit with its parent. I know caching. Which edge case should I ask the agent to test next time? |
@@ -105,7 +116,7 @@ The skill uses the prompt and evidence available in the session. If an agent mis
 
 ## What gets installed
 
-[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. The skill includes no executable hooks, tracking or background service.
+[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a habit tracker, cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. The skill includes no executable hooks, tracking or background service.
 
 ## Help improve the lessons
 

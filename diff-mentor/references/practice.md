@@ -77,3 +77,19 @@ Use this synthetic three-commit example for "replay demo". The quoted messages a
 **Example.** "The basket total is wrong when I order several of the same thing. Three $4 items should total $12 before taxes or discounts. Please check that case." For extra depth, test two different products together to catch code that applies one quantity to every row.
 
 **Transfer.** A booking app charges the same amount for one night and three nights. What example would isolate the error?
+
+## Habit tracker · project demo
+
+**First request.** "Build a habit tracker."
+
+**Follow-up.** "Keep yesterday's ticks when I come back and let me undo a tick on the right day."
+
+**Evidence.** The scaffold had an empty home page. The first working version stored one `done` flag per habit. The final `HabitStore` saves a set of completed dates per habit. Tapping a date adds or removes that date only. The update also introduced a dark theme, icons and a build tool upgrade.
+
+**Coach.** A daily checklist and a history calendar can both be habit trackers. The question that separates them is "What should I still be able to change tomorrow?" Saving a single yes/no value permanently would still lose the distinction between today and yesterday. A data model is how an app organizes the facts it must remember.
+
+**Example.** "Build a habit tracker. Keep my history after I close the app. If I tick Monday and Tuesday, then undo Monday, Tuesday should stay ticked." If the history requirement emerged later, teach the learner to ask about history before building the first version.
+
+**Technical extension.** One completion per habit per day can be identified by the habit and the date together. For multiple events per day, such as logging each glass of water, a set of dates loses the number of events. Ask whether a daily count is enough or each event needs a separate time.
+
+**Transfer.** "When I change ___, keep ___ unchanged." A tutoring app has two students in the same lesson. How would you ask the agent to record attendance independently?
