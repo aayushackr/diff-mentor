@@ -117,3 +117,23 @@ Use this case for "matching demo" or practice with combined requirements. The me
 **Example.** "Find the book Moon when I search with extra spaces around the title, different capitalization, or both. Check each variation separately, then try them together."
 
 **Transfer.** A catalog code is saved as `AB-42`. What questions would you ask before treating `ab42` as the same code?
+
+## Bakery homepage · translate a visual preference
+
+Use this case for "design demo". The two descriptions below are fictional design snapshots.
+
+**First request.** "Make our bakery homepage feel modern."
+
+**Situation.** People walking past the shop check the site on their phones to see what is available today. Custom cakes are ordered less often.
+
+**Before.** The shop story fills the first phone screen. Today's menu and cake orders appear as equally prominent links below it.
+
+**After.** A large “Today's bakes” heading and the first available item appear at the top. A smaller custom cake link follows. The story moved below the menu.
+
+**Coach.** "Modern" could describe the typeface or the way customers find the menu. Ask who visits the page, what they need first and what can wait. Visual hierarchy means using size, position and emphasis to guide attention. It can help people find an action, but a screenshot alone cannot prove they use it more often.
+
+**Example.** "On phones, show today's bakes and the first available item before the shop story. Keep custom cakes easy to find as a secondary link. Check a long pastry name on a narrow screen."
+
+**Technical extension.** Ask whether the reading order still makes sense without the visual styling. Moving an element visually may leave the underlying order unchanged.
+
+**Transfer.** A repair shop wants emergency callers to find the phone number quickly while regular customers can still book appointments. What should visitors see first?

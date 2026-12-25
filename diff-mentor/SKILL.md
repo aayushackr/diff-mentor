@@ -14,7 +14,7 @@ Help the developer make one better decision the next time they brief a coding ag
 - **Replay.** When asked to replay a sequence, use [project comparisons](references/comparisons.md) to trace what changed for one fixed example. For "replay demo" use the basket in [the practice cases](references/practice.md) without inspecting the user's files.
 - **Starting a comparison or switching chats.** Read [project comparisons](references/comparisons.md) and return a copyable starting note. If a note comes back, check the original state before attributing any change.
 - **Before coding.** If given only a draft, teach from the draft. Identify the most consequential open choice. Offer two plausible readings if helpful. Ask one question that distinguishes them and explain why the answer matters. Where intent is clear, demonstrate a small edit. Mark hypothetical details as examples. Never invent a project history.
-- **Demo or practice without a project.** Read [the practice cases](references/practice.md). Use a single case and its supplied evidence. A demo shows a worked lesson. In practice, present the situation and wait for the learner's attempt before showing a solution.
+- **Demo or practice without a project.** Read [the practice cases](references/practice.md). For "design demo" use the bakery homepage. Use a single case and its supplied evidence. A demo shows a worked lesson. In practice, present the situation and wait for the learner's attempt before showing a solution.
 - **A reply to an exercise.** Review the learner's words directly. A pasted practice request may include the scenario, the original vague request and a draft. Evaluate only what the draft communicates to someone who cannot see the exercise. Give a hint before a solution when asked. Keep the same scenario. Do not restart the retrospective.
 
 ## Reconstruct the decision
@@ -33,6 +33,8 @@ Identify which situation the evidence supports:
 - **Clear prompt worked.** Name the phrase that helped and show where else to use that pattern. Avoid manufacturing a flaw.
 
 A diff alone cannot establish the user's knowledge, actual retries, time saved or intent. If the final patch still misses a requirement, explain the gap instead of presenting the patch as the goal.
+
+For a visual request, connect an adjective to an observable choice and a visitor's goal. Explain one design term through the example. Separate observed layout from a proposed style label. A screenshot cannot establish conversion rates, keyboard behavior or other screen sizes.
 
 ## Build a short lesson
 
