@@ -27,6 +27,9 @@ button:hover { border-color:var(--accent); background:#eff9f2 }
 button:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid #dd8129; outline-offset:3px }
 button[aria-pressed=true],.primary { color:white; background:var(--accent); border-color:var(--accent) }
 .primary:hover { background:#064d3e }
+#project textarea { min-height:88px }
+#project #preview { min-height:275px; background:var(--soft) }
+#project select { width:100%; padding:10px; margin:8px 0 16px; color:inherit; font:inherit; background:white; border:1px solid #abbcb2; border-radius:10px }
 .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start }
 article,section { min-width:0; padding:clamp(18px,3vw,30px); border:1px solid var(--line); border-radius:18px; background:white }
 .tag { color:var(--accent); font:700 12px/1.5 ui-monospace,monospace; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:14px }
@@ -66,9 +69,39 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
 </header>
 <main>
   <h1>What would you tell the agent?</h1>
-  <p>Try the broken feature. Write a prompt that would help someone fix it.</p>
+  <p id="intro">Try a broken feature or bring a project of your own.</p>
   <nav id="cases" aria-label="Choose a practice case"></nav>
-  <div class="grid">
+  <div class="grid" id="project" hidden>
+    <article>
+      <p class="tag">Your own project</p>
+      <h2>What happened?</h2>
+      <p class="hint">Describe the change in your own words. Skip details you don’t have.</p>
+      <label for="brief">What did you ask for?</label>
+      <textarea id="brief" placeholder="Make the booking form easier to use."></textarea>
+      <label for="beforeState">What happened before?</label>
+      <textarea id="beforeState" placeholder="I had to retype the whole form after one error."></textarea>
+      <label for="clarification">What did you clarify later?</label>
+      <textarea id="clarification" placeholder="Keep the fields I already filled out correctly."></textarea>
+      <label for="afterState">What happens now?</label>
+      <textarea id="afterState" placeholder="Only the invalid field needs another try."></textarea>
+    </article>
+    <article>
+      <p class="tag">Your coaching request</p>
+      <h2>What do you want to learn?</h2>
+      <label for="goal">Choose a focus</label>
+      <select id="goal">
+        <option value="plain">Describe the problem in plain language</option>
+        <option value="deep">Learn a technical concept and its limits</option>
+        <option value="practice">Practice with a hint first</option>
+      </select>
+      <label for="preview">Review before copying</label>
+      <textarea id="preview" readonly placeholder="Add your request or an observation to get started."></textarea>
+      <button id="copyProject" class="primary" disabled>Copy coaching request</button>
+      <p class="hint" id="projectStatus" role="status"></p>
+      <p class="hint">Paste after <strong>$diff-mentor</strong> in Codex or <strong>/diff-mentor</strong> in Claude Code. The page sends nothing automatically.</p>
+    </article>
+  </div>
+  <div class="grid" id="examples">
     <article>
       <p class="tag">Try the feature</p>
       <h2 id="title"></h2>
@@ -123,7 +156,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
     <p class="hint" role="status" id="coachStatus"></p>
     <textarea hidden readonly id="manual" aria-label="Coaching request to copy"></textarea>
   </section>
-  <footer>Offline practice · Your drafts stay in this tab until you reload or close it. Feedback uses your own checklist. Revisions keep your first compared draft. Copy into Diff Mentor for individual coaching.</footer>
+  <footer>Offline practice · Drafts stay in this tab until you reload or close it. You choose what to copy.</footer>
 </main>
 <script>
 const get = id => document.getElementById(id);
@@ -288,12 +321,17 @@ function updateProgress() {
 }
 
 function choose(index) {
-  active = index;
+  const personal = index === cases.length;
+  get("project").hidden = !personal;
+  get("examples").hidden = personal;
+  get("review").hidden = true;
+  if (!personal) active = index;
   const current = cases[active];
   fixed = false;
   for (const [i, button] of Array.from(get("cases").children).entries()) {
-    button.setAttribute("aria-pressed", String(i === active));
+    button.setAttribute("aria-pressed", String(i === index));
   }
+  if (personal) return;
   get("title").textContent = current.title;
   get("task").textContent = current.task;
   get("original").textContent = "“" + current.original + "”";
@@ -368,6 +406,51 @@ cases.forEach((item, i) => {
   button.onclick = () => choose(i);
   get("cases").append(button);
 });
+const personalButton = document.createElement("button");
+personalButton.textContent = "My project";
+personalButton.onclick = () => choose(cases.length);
+get("cases").append(personalButton);
+
+const fields = [
+  ["brief", "Original request"],
+  ["beforeState", "Before"],
+  ["clarification", "Later clarification"],
+  ["afterState", "Now"]
+];
+const focusInstructions = {
+  plain: "Teach me one way to describe this clearly in everyday words. Explain why that detail matters.",
+  deep: "Teach me one technical concept relevant to this decision. Give a test, a trade-off and a phrase I can reuse.",
+  practice: "Ask one question that helps me improve my own prompt. Wait for my attempt before giving a rewrite."
+};
+function updateRequest() {
+  const notes = [];
+  for (const [id, label] of fields) {
+    const value = get(id).value.trim();
+    if (value) notes.push(label + ": " + value);
+  }
+  const onlyDraft = notes.length === 1 && get("brief").value.trim();
+  const lead = onlyDraft
+    ? "Coach me on this draft before coding."
+    : "Coach me on this project description. Use only the observations below. Flag missing evidence and separate later discoveries from what I knew at the start.";
+  const preview = get("preview");
+  preview.value = notes.length ? [lead, focusInstructions[get("goal").value], "", ...notes].join("\n") : "";
+  get("copyProject").disabled = !preview.value;
+  get("projectStatus").textContent = "";
+}
+get("project").oninput = updateRequest;
+get("goal").onchange = updateRequest;
+get("copyProject").onclick = async () => {
+  const preview = get("preview");
+  const value = preview.value;
+  if (!value) return;
+  try {
+    await navigator.clipboard.writeText(value);
+    if (value === preview.value) get("projectStatus").textContent = "Coaching request copied.";
+  } catch {
+    preview.select();
+    get("projectStatus").textContent = "Use your device’s Copy command on the selected request.";
+  }
+};
 get("draft").oninput = event => {
   const draft = drafts[active];
   draft.text = event.target.value;

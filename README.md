@@ -57,6 +57,8 @@ For personal feedback, select **Copy both for Diff Mentor**. Paste the result af
 
 </details>
 
+**Bring your own example.** Choose **My project** and enter what you asked for, what happened and what you clarified later. Choose plain language, technical depth or a hint. Review the request before copying it into your agent. You can also enter just a draft before you start coding.
+
 ## Use your own changes
 
 Run Diff Mentor in the chat where you built the feature. If the original request or follow-ups are missing, paste them with a patch, two snapshots, a PR or a Git range.
