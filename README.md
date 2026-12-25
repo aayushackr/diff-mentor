@@ -1,28 +1,46 @@
 # Diff Mentor
 
-Diff Mentor is a skill for Codex and Claude Code that turns an AI-assisted code change into a short lesson. It compares the project before and after, explains the concepts behind the changes, and gives you a prompt you can reuse the next time you face a similar problem.
+Learn to write clearer prompts for Codex and Claude Code by studying a change you just made. Diff Mentor compares your words with the earlier and improved versions of your project, shows where the agent had to guess, and gives you a chance to practice.
 
-Run it after a feature, fix, or refactor. Give it a pull request, two commits, a patch, or the current working changes. If you have the original prompt or failed attempts, include them so it can check where an earlier instruction could have changed the outcome.
+## Example lesson
 
-## Install in a project
+Suppose you asked **"Make search better."** Your final patch changes `SearchBox` so a slow response for an earlier query can no longer replace the latest results.
 
-Copy the [`diff-mentor`](diff-mentor/) folder into the matching skills directory in the project you want to analyze. Create that directory if needed.
+**Where could the agent guess?** "Better" could mean faster results or more relevant matches. The patch addresses a third problem. When you type quickly, results for an older query can appear under the new one.
 
-| Agent | Skill file in your project | Example invocation |
-| --- | --- | --- |
-| Codex | `.agents/skills/diff-mentor/SKILL.md` | `$diff-mentor Compare HEAD with my working tree. What should I learn from this fix?` |
-| Claude Code | `.claude/skills/diff-mentor/SKILL.md` | `/diff-mentor Compare v1.0.0 with HEAD. What should I have told the agent up front?` |
+**What question should you ask yourself?** What can I do to reproduce the problem, and what should I see afterward?
 
-See the [Codex skill docs](https://learn.chatgpt.com/docs/build-skills) and [Claude Code skill docs](https://code.claude.com/docs/en/skills) for other install locations.
+**Try this edit**
 
-## Example
+> Make search better. **When I type "cat" and then "cats" quickly, keep showing results for "cats" even if the "cat" response arrives last. Test that order.**
 
-You asked an agent to make a search box feel more responsive. The diff changes `SearchBox` so an older request can no longer overwrite newer results. The new regression test resolves the two requests in reverse order.
+The added sentence gives the agent a way to reproduce the bug and check the fix. You can describe that behavior even if you have never heard the term *race condition*.
 
-**What to learn.** Responses can arrive in a different order from the requests that produced them. Recognizing that possibility could have prompted a reverse-order test before implementation.
+**Your turn.** Rewrite "Fix the cart" for a case where a shopper clicks Add twice quickly. What should the quantity show?
 
-**What to tell the agent next time.**
+## Install
 
-> Make search results match the latest query. Inspect how overlapping requests are handled. Add a regression test where the newer request resolves first and verify that the older response cannot overwrite its results.
+Copy the [diff-mentor folder](diff-mentor/) into the skills directory for your project. Create the parent directories if needed.
 
-Diff Mentor can suggest a shorter path from the diff. It uses the original prompt and attempt history, when available, to identify actual rework.
+| Agent | File location |
+| --- | --- |
+| Codex | `.agents/skills/diff-mentor/SKILL.md` |
+| Claude Code | `.claude/skills/diff-mentor/SKILL.md` |
+
+See the [Codex](https://learn.chatgpt.com/docs/build-skills) and [Claude Code](https://code.claude.com/docs/en/skills) guides for personal installation.
+
+## Use it after a change
+
+In Codex, try
+
+```text
+$diff-mentor Compare HEAD with my working changes. My prompt was "Make search better." Teach me how to make that request clearer.
+```
+
+In Claude Code, try
+
+```text
+/diff-mentor Compare the last commit with its parent. Use my original request in this chat and give me one prompting habit to practice.
+```
+
+You can also supply a patch or two snapshots. Include the original request and any follow-ups if they are outside the current chat. Those messages help distinguish a vague instruction from a missed requirement or a goal that changed along the way.
