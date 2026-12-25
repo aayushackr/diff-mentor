@@ -76,6 +76,21 @@ For personal feedback, select **Copy both for Diff Mentor**. Paste the result af
 
 **Bring your own example.** Choose **My project** and enter what you asked for, what happened and what you clarified later. Choose plain language, technical depth or a hint. Review the request before copying it into your agent. You can also enter just a draft before coding, or add a second attempt to compare the wording. Long drafts display in full without highlighting.
 
+<details>
+<summary>Can a more specific prompt still lose something?</summary>
+
+**First attempt** · “Let me delete a note offline and undo within ten seconds.”
+
+**Revision** · “Add an Undo button for ten seconds after I delete a note.”
+
+The revision tells the developer which control to use, but it drops **offline**. An app could show the button and still refuse to delete anything without a connection.
+
+Try combining the two promises in one check. “In airplane mode, delete a note. Tap Undo within ten seconds and confirm the note comes back.”
+
+If you deliberately changed your mind about offline support, say so. Diff Mentor can then evaluate the new goal. If two drafts promise the same behavior, plain language is enough.
+
+</details>
+
 ## Use your own changes
 
 Run Diff Mentor in the chat where you built the feature. If the original request or follow-ups are missing, paste them with a patch, two snapshots, a PR or a Git range.
