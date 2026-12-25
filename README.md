@@ -1,22 +1,40 @@
 # Diff Mentor
 
-Learn to write clearer prompts for Codex and Claude Code by studying a change you just made. Diff Mentor compares your words with the earlier and improved versions of your project, shows where the agent had to guess, and gives you a chance to practice.
+Learn to write better coding prompts from a project you just worked on. Diff Mentor compares your original request with the changes, shows you how to describe the outcome in everyday words, and teaches a technical idea you can use in a similar project.
+
+You can start with "Explain it like I'm new" or ask for a deeper look at trade-offs and testing. If you give no preference, you get both levels in one short lesson.
 
 ## Example lesson
 
-Suppose you asked **"Make search better."** Your final patch changes `SearchBox` so a slow response for an earlier query can no longer replace the latest results.
+**Your prompt** · "Make search better."
 
-**Where could the agent guess?** "Better" could mean faster results or more relevant matches. The patch addresses a third problem. When you type quickly, results for an older query can appear under the new one.
+Suppose the original search box showed results for "cat" even after you typed "cats". The updated `SearchBox` ignores replies for older searches. Its new test makes the older reply arrive last.
 
-**What question should you ask yourself?** What can I do to reproduce the problem, and what should I see afterward?
+### How could you say it more clearly?
 
-**Try this edit**
+"Better" could mean faster results or more relevant matches. The clue here is **when the wrong results appear**. Ask yourself, "What did I do just before it went wrong, and what did I expect to see?"
 
-> Make search better. **When I type "cat" and then "cats" quickly, keep showing results for "cats" even if the "cat" response arrives last. Test that order.**
+> When I type "cat" and then "cats" quickly, the results sometimes switch back to "cat". Keep the results for my latest search on screen.
 
-The added sentence gives the agent a way to reproduce the bug and check the fix. You can describe that behavior even if you have never heard the term *race condition*.
+Those extra words tell the agent how to reproduce the problem and how to tell whether the fix works.
 
-**Your turn.** Rewrite "Fix the cart" for a case where a shopper clicks Add twice quickly. What should the quantity show?
+### What technical idea can you use next time?
+
+This is a **race condition**. Two searches are in progress at once, and the result depends on which reply arrives last. The rule you want is **latest query wins**. Only the current search may update the results.
+
+You might also hear about **debouncing**, which waits for a pause in typing before sending a search. It can reduce the number of searches, but two searches can still overlap if you pause between them.
+
+Once you recognize that pattern, you can add a precise test to your prompt.
+
+> Check for a race condition. Test two overlapping searches by returning the second reply first. Verify that the older reply cannot overwrite the newer results.
+
+The test makes the bug reproducible without relying on typing speed or a slow connection.
+
+### Try it on another project
+
+When a screen changes after you have moved on, ask which action should still be allowed to update it.
+
+You select Paris in a weather app, switch to Rome, and then see Paris temperatures under the Rome heading. How would you rewrite "Fix the weather screen" in your own words? For an extra challenge, describe how to reproduce the bug in an automated test.
 
 ## Install
 
