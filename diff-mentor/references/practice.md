@@ -137,3 +137,25 @@ Use this case for "design demo". The two descriptions below are fictional design
 **Technical extension.** Ask whether the reading order still makes sense without the visual styling. Moving an element visually may leave the underlying order unchanged.
 
 **Transfer.** A repair shop wants emergency callers to find the phone number quickly while regular customers can still book appointments. What should visitors see first?
+
+## Orders · advanced demo
+
+Use for "advanced demo" or a pagination exercise. The scenario is fictional. The row sequences below were verified with a static in-memory SQLite dataset. No performance measurements are available.
+
+**First request.** "Speed up the orders page."
+
+**Later discovery.** The slowdown mainly affects people browsing deep into the list. They use a Next button. Multiple orders can share a timestamp.
+
+**Change.** The old query skipped rows using a large offset. The new query keeps a bookmark called a cursor. The next page selects only rows whose time is strictly earlier than the last time on the previous page. Both pages sort by time descending and then by unique ID descending.
+
+**Challenge.** There are 21 orders at the same time, IDs 1 through 21, and one older order, ID 22. Each page holds 20. Which order can the shopper miss? What could you ask the agent to prove before accepting the optimization? In exercise mode, stop here.
+
+**Evidence.** Page one returns IDs 21 through 2. The time-only cursor jumps to ID 22 and skips ID 1. Using both time and ID for the bookmark, with the same ordering as the query, returns IDs 1 and 22 on page two. With non-null values this composite rule returned all 22 orders exactly once at page sizes 1, 2, 5, 10, 20, 21, 22 and 23.
+
+**Coach.** The initial brief could ask for a measurement across workloads. Once deep pages are known to be slow, teach the learner to specify what must stay correct. A trace can explain the cost. A test for missing rows answers a different question. Keep the example scoped to unchanged data. Concurrent updates and jumping directly to a page would require additional product decisions.
+
+**Example.** "Measure the time to display shallow and deep pages on the same dataset before and after the change. On an unchanged list, every order must appear exactly once in newest-first order. Test a page boundary where more than one page of orders shares the same timestamp."
+
+**Technical extension.** This is keyset pagination. The bookmark needs enough information to pick up exactly where the last page ended. Ask for a deterministic tie-breaker and a cursor that matches the full ordering. The implementation depends on the database and the handling of missing values. See [PostgreSQL on ordering paginated rows](https://www.postgresql.org/docs/current/queries-limit.html) and [row comparisons](https://www.postgresql.org/docs/current/functions-comparisons.html).
+
+**Transfer.** A leaderboard shows ten players per page and several share a score. What should happen to tied players as you move to the next page?

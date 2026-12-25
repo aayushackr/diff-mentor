@@ -32,6 +32,7 @@ Start a new session in that project. Choose one command for your agent.
 | `$diff-mentor design demo` | `/diff-mentor design demo` | Turn “make it modern” into a clear design request |
 | `$diff-mentor project demo` | `/diff-mentor project demo` | Explain which details an app should remember |
 | `$diff-mentor replay demo` | `/diff-mentor replay demo` | Find the turning point in a series of fixes |
+| `$diff-mentor advanced demo` | `/diff-mentor advanced demo` | Catch a missing order in a pagination optimization |
 | `$diff-mentor matching demo` | `/diff-mentor matching demo` | Isolate two problems in one search query |
 
 ## Practice in your browser
