@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diff Mentor"
+  short_description: "Learn to write clearer prompts from code changes"
+  default_prompt: "Use $diff-mentor to show me one improvement to my original prompt, explain the idea behind it, and let me practice."

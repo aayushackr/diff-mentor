@@ -1,64 +1,84 @@
 # Diff Mentor
 
-Learn to write better coding prompts from a project you just worked on. Diff Mentor compares your original request with the changes, shows you how to describe the outcome in everyday words, and teaches a technical idea you can use in a similar project.
+**Learn to write better coding prompts from the changes your agent just made.**
 
-You can start with "Explain it like I'm new" or ask for a deeper look at trade-offs and testing. If you give no preference, you get both levels in one short lesson.
+You asked for a better app. Three messages later, the agent finally fixed the problem. Which detail helped it get there? Diff Mentor compares your request with the code, explains one technical idea, then lets you try that prompting skill on a different problem.
 
-## Example lesson
+[Try the demo](#try-it-in-under-a-minute) · [See a lesson](#a-lesson-in-one-minute) · [Use your own changes](#use-your-own-changes) · [Browse the practice cases](diff-mentor/references/practice.md)
 
-**Your prompt** · "Make search better."
+## Try it in under a minute
 
-Suppose the original search box showed results for "cat" even after you typed "cats". The updated `SearchBox` ignores replies for older searches. Its new test makes the older reply arrive last.
+From your project folder, with Git and Node.js available, run this once to install for Codex and Claude Code.
 
-### How could you say it more clearly?
+```sh
+npx skills add aayushackr/diff-mentor --skill diff-mentor -a codex claude-code -y
+```
 
-"Better" could mean faster results or more relevant matches. The clue here is **when the wrong results appear**. Ask yourself, "What did I do just before it went wrong, and what did I expect to see?"
+For one agent, keep only its name after `-a`. For a manual install, copy the entire [diff-mentor folder](diff-mentor/) into `.agents/skills/` for [Codex](https://learn.chatgpt.com/docs/build-skills) or `.claude/skills/` for [Claude Code](https://code.claude.com/docs/en/skills). Keep the `references` folder alongside `SKILL.md`.
 
-> When I type "cat" and then "cats" quickly, the results sometimes switch back to "cat". Keep the results for my latest search on screen.
+Open a new session in your project and try the built-in demo. It uses a fictional shopping cart, so you can start without a project history.
 
-Those extra words tell the agent how to reproduce the problem and how to tell whether the fix works.
+**Codex**
 
-### What technical idea can you use next time?
+```text
+$diff-mentor demo
+```
 
-This is a **race condition**. Two searches are in progress at once, and the result depends on which reply arrives last. The rule you want is **latest query wins**. Only the current search may update the results.
+**Claude Code**
 
-You might also hear about **debouncing**, which waits for a pause in typing before sending a search. It can reduce the number of searches, but two searches can still overlap if you pause between them.
+```text
+/diff-mentor demo
+```
 
-Once you recognize that pattern, you can add a precise test to your prompt.
+## A lesson in one minute
 
-> Check for a race condition. Test two overlapping searches by returning the second reply first. Verify that the older reply cannot overwrite the newer results.
+Imagine your original request was “Fix my cart.” Your next message explained that books disappeared when you refreshed the page.
 
-The test makes the bug reproducible without relying on typing speed or a slow connection.
+```diff
+- Fix my cart.
++ When I add a book and refresh the page in the same browser,
++ the book disappears. Keep it in the cart after refresh.
+```
 
-### Try it on another project
+**Which words mattered?** “After refresh” tells the agent how to trigger the problem. “In the same browser” sets the scope. Someone can now check the fix by adding a book and reloading.
 
-When a screen changes after you have moved on, ask which action should still be allowed to update it.
+**What did the code teach you?** In the demo, `Cart` used to start with an empty list. It now saves edits and reads the saved list on startup. Keeping data across a reload is called **persistence**. A cart that survives a reload might still be missing on a second device.
 
-You select Paris in a weather app, switch to Rome, and then see Paris temperatures under the Rome heading. How would you rewrite "Fix the weather screen" in your own words? For an extra challenge, describe how to reproduce the bug in an automated test.
+**How can you go deeper?** Ask for a check that catches stale data. “Remove the book, reload again, and verify that it stays removed.” This catches a cart that saves additions but forgets removals.
 
-## Install
+**Your turn** — A comment disappears when you refresh the page before posting. How would you ask the agent to fix it?
 
-Copy the [diff-mentor folder](diff-mentor/) into the skills directory for your project. Create the parent directories if needed.
+<details>
+<summary>See how Diff Mentor responds to a first attempt</summary>
 
-| Agent | File location |
+**You** · “Save my comments automatically.”
+
+**Diff Mentor** · “Automatically” says you want to avoid clicking Save. An agent could still publish every unfinished thought. What should happen to an unposted comment after you refresh?
+
+**You** · “After I refresh, put my unfinished comment back in the text box. Only publish it when I click Post.”
+
+**Diff Mentor** · “Back in the text box” explains where the draft belongs. “Only publish it when I click Post” protects the boundary between saving and sharing. Both conditions are easy to check.
+
+</details>
+
+## Use your own changes
+
+Run it in the conversation where the work happened. If you switched chats, paste your original request and important follow-ups. You can supply a patch, two snapshots, a pull request or a Git range.
+
+| What you want to learn | Try this after `$diff-mentor` or `/diff-mentor` |
 | --- | --- |
-| Codex | `.agents/skills/diff-mentor/SKILL.md` |
-| Claude Code | `.claude/skills/diff-mentor/SKILL.md` |
+| Describe a symptom | Compare HEAD with my working changes. Which detail in my follow-up clarified the bug? Explain it simply. |
+| Get a technical lesson | Compare the last commit with its parent. I know caching. Which edge case should I ask the agent to test next time? |
+| Improve a draft before coding | My draft is “Make checkout faster.” Ask me one question that makes this measurable. |
+| Practice without seeing the answer | Give me the mobile layout exercise. Let me write the prompt first. |
+| Work in your own language | Explain the lesson in Hindi and keep the code terms in English. |
 
-See the [Codex](https://learn.chatgpt.com/docs/build-skills) and [Claude Code](https://code.claude.com/docs/en/skills) guides for personal installation.
+The skill uses the prompt and evidence available in the session. If an agent missed a clear instruction, the lesson focuses on verifying it. If you only discovered a requirement later, it helps you ask a better discovery question. A code diff alone cannot show how much time you might have saved.
 
-## Use it after a change
+## What gets installed
 
-In Codex, try
+[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a cart, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. The skill includes no executable hooks, tracking or background service.
 
-```text
-$diff-mentor Compare HEAD with my working changes. My prompt was "Make search better." Teach me how to make that request clearer.
-```
+## Help improve the lessons
 
-In Claude Code, try
-
-```text
-/diff-mentor Compare the last commit with its parent. Use my original request in this chat and give me one prompting habit to practice.
-```
-
-You can also supply a patch or two snapshots. Include the original request and any follow-ups if they are outside the current chat. Those messages help distinguish a vague instruction from a missed requirement or a goal that changed along the way.
+[Open an issue](https://github.com/aayushackr/diff-mentor/issues/new) with a short, anonymized prompt, the behavior you wanted and the part of the feedback that helped or confused you. A small fictional example is enough.

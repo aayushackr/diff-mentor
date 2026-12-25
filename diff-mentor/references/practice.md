@@ -1,0 +1,59 @@
+# Practice cases
+
+These are fictional examples. Pick one that fits the user's interest. Default to the cart. Use the situation and original request as the exercise. Keep the coaching notes and example answer for the demo or feedback. Accept any solution that expresses the intended behavior.
+
+## Shopping cart · explain a symptom
+
+**Situation.** A shopper adds a book, reloads the page in the same browser and finds the cart empty. They want the book to stay there.
+
+**Original request.** "Fix my cart."
+
+**Evidence.** In the sample `Cart` component, the initial list changed from `[]` to `readSavedCart()`. The updated component also saves the list after edits. No test result is supplied.
+
+**Coach.** "Fix" could mean quantity, totals or lost items. Teach the learner to name the action that exposes the problem and the result that should survive it. Persistence means keeping data beyond the lifetime of the current page. A reload check alone says nothing about sharing a cart across devices.
+
+**Example.** "Add a book, reload the page in the same browser and check that the book is still in the cart." A deeper check is to remove the book and reload again to catch an old saved copy.
+
+**Transfer.** A draft comment vanishes when you refresh. How would you describe the behavior you want?
+
+## Mobile layout · state an observable priority
+
+**Situation.** On a phone, a long product name pushes the Buy button off the right edge. People need to see the full name and reach Buy without horizontal scrolling.
+
+**Original request.** "Make the page look professional."
+
+**Evidence.** The sample `ProductRow` changed from a single fixed row to a wrapping layout. A supplied phone screenshot shows the full name above the button. No other widths were shown.
+
+**Coach.** Ask which content must stay readable and which action must stay reachable. Responsive layout means arranging content to fit the available space. A single screenshot cannot establish behavior with longer text or at all widths.
+
+**Example.** "On a narrow phone, let long product names wrap and keep Buy reachable without scrolling sideways." For more depth, ask to check one long translated name and the existing desktop layout.
+
+**Transfer.** A long guest name hides a Reschedule button on a calendar card. What should the agent check?
+
+## Order history · investigate a slowdown
+
+**Situation.** Order history feels slower for customers with many orders. The cause was unknown when work started.
+
+**Original request.** "Optimize the dashboard."
+
+**Evidence.** Sample traces show one query for the order list followed by one customer lookup per order. The revised `loadOrders` loads matching customers together. No latency measurements are supplied.
+
+**Coach.** Ask the learner to name the slow action and the condition that makes it worse. An N+1 query pattern means one lookup for a list plus one per item. It can add waiting time. A smaller query count alone cannot establish faster page loads.
+
+**Example.** "Compare order history on small and large accounts. Measure where time goes, check whether database calls grow with the row count, then repeat the same comparison after the fix." For depth, hold the data and cache conditions constant and check that missing customer records still produce the intended rows.
+
+**Transfer.** A photo gallery slows down as albums grow. What would you ask the agent to measure before choosing a fix?
+
+## Search · check a clear instruction
+
+**Situation.** An older search sometimes overwrites results for a newer one.
+
+**Original request.** "Keep results for the latest query even if an earlier search finishes last."
+
+**Evidence.** The first sample patch only delays requests until typing pauses. A later patch checks the current request ID before displaying results. The supplied test starts two requests and completes the second one first.
+
+**Coach.** Credit the explicit ordering rule. The first attempt missed it. A race condition means the visible result depends on timing. Waiting for a typing pause can reduce requests while still allowing overlap. Teach how to specify an ordering test without requiring one implementation.
+
+**Example.** "Show a test that starts both searches, finishes the newer one first, then finishes the older one and checks that the newer results remain." For extra depth, consider a late error from the old request.
+
+**Transfer.** A map shows an old location after you switch cities. How would you test the order of updates?
