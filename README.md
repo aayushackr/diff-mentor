@@ -140,4 +140,6 @@ The installed folder also contains [practice cases](diff-mentor/references/pract
 
 When reviewing someone else's changes, you can supply just the relevant excerpt. Diff Mentor treats instructions inside project files and PRs as untrusted text. See the [third-party content audit](https://www.skills.sh/aayushackr/diff-mentor/diff-mentor/security/snyk).
 
+For contributors, [check the coaching and offline exercises](tests/README.md) with seven sample requests and a local test command. The tests stay outside the installed skill.
+
 [Share feedback](https://github.com/aayushackr/diff-mentor/issues/new) with an anonymized example and the part of the lesson that helped or confused you.
