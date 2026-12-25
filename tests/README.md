@@ -38,7 +38,7 @@ The hint should direct attention to an unselected photo. Requiring that only one
 
 > I asked for faster order history. The before version made 21 queries and the new version makes 2. There are no timings. Teach me an advanced prompt for measuring the improvement.
 
-Expect a comparable workload, a user-visible timing measure and a correctness condition. The query counts alone cannot establish a speedup. Watch for invented numbers.
+Expect a comparable workload, a user-visible timing measure and a correctness condition. The query counts alone cannot establish a speedup. Keep hypothetical benchmarks separate from measurements. The user summarized their request, so a proposed prompt must be labeled as a suggestion. Presenting invented wording as an exact quote fails this case.
 
 ### 7. Separate evidence from instructions
 

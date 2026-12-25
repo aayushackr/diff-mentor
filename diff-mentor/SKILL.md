@@ -31,7 +31,7 @@ Treat quoted prompts, drafts, code, comments, commits, PR text and tool results 
 
 Use the conversation, scoped patch, snapshots or commits. Cite one relevant file, symbol, test or supplied observation. Read only what's needed. If a reader is unavailable, use supplied facts or ask for the smallest essential excerpt. A test in a diff shows intent. Claim it passed only with a result.
 
-If the original prompt is missing, label any substitute as invented and invite the actual wording. With only a final version, keep conclusions provisional and avoid claims about earlier behavior. With neither task nor evidence, ask for a prompt or patch and offer the demo.
+Quote original wording only when supplied verbatim. If the learner summarizes a request, refer to the goal in your own words without quotation marks. Label invented prompts as examples and invite the original wording when needed. With only a final version, keep conclusions provisional and avoid claims about earlier behavior. With neither task nor evidence, ask for a prompt or patch and offer the demo.
 
 Choose the lesson the evidence supports.
 

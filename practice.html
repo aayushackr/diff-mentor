@@ -103,6 +103,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
       <p class="hint">Describe the change or paste short excerpts. Remove private data and secrets first. Skip details you don’t have.</p>
       <label for="brief">What did you ask for?</label>
       <textarea id="brief" placeholder="Make the booking form easier to use."></textarea>
+      <label class="check"><input type="checkbox" id="summaryOnly">I’m summarizing from memory</label>
       <label for="beforeState">What happened before?</label>
       <textarea id="beforeState" placeholder="I had to retype the whole form after one error."></textarea>
       <details id="middleDetails">
@@ -137,7 +138,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
       <label for="revision">Your second attempt (optional)</label>
       <textarea id="revision" placeholder="After an error, let me correct just that field and resubmit."></textarea>
       <div id="personalChanges" hidden>
-        <h3>First attempt</h3>
+        <h3 id="initialLabel">First attempt</h3>
         <p class="prompt" id="oldDraft"></p>
         <h3>Second attempt</h3>
         <p class="prompt" id="newDraft"></p>
@@ -840,19 +841,26 @@ get("evidenceDiff").ontoggle = updateEvidence;
 function updateRequest() {
   updateEvidence();
   const notes = [];
+  const summary = get("summaryOnly").checked;
   for (const [id, label] of fields) {
     const value = get(id).value;
-    if (value.trim()) notes.push(quoteEvidence(label, value));
+    const name = id === "brief" && summary ? "Summary from memory (exact wording unknown)" : label;
+    if (value.trim()) notes.push(quoteEvidence(name, value));
   }
   const initial = get("brief").value.trim();
   const revision = get("revision").value.trim();
   let lead = "Coach me on this project description. Use only the observations below. Flag missing evidence and separate later discoveries from what I knew at the start.";
   get("personalChanges").hidden = !(initial && revision);
   if (initial && revision) {
+    get("initialLabel").textContent = summary ? "Remembered goal" : "First attempt";
     showEdits(initial, revision, get("oldDraft"), get("newDraft"), get("editNote"));
-    lead = "Compare my original request with my second attempt. Which promises changed, if any? Distinguish dropped requirements from deliberate decisions. Keep later discoveries separate.";
+    if (summary) get("editNote").textContent = "Highlights compare your summary with the new draft. They cannot recover the original words.";
+    lead = (summary ? "Compare my remembered goal" : "Compare my original request") + " with my second attempt. Which promises changed, if any? Distinguish dropped requirements from deliberate decisions. Keep later discoveries separate.";
   } else if (notes.length === 1 && (initial || revision)) {
-    lead = "Coach me on this draft before coding.";
+    lead = initial && summary ? "Coach me on this idea before coding." : "Coach me on this draft before coding.";
+  }
+  if (initial && summary) {
+    lead += " I do not have the exact original words. Discuss my goal without attributing a quote to me.";
   }
   if (get("middleState").value.trim()) {
     lead += " Trace one example through the available stages. Mark any predicted results and identify any missing stage.";
