@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Prompt practice · Diff Mentor</title>
+<style>
+* { box-sizing: border-box }
+:root { --ink:#162c30; --accent:#096752; --soft:#e1f2e9; --line:#d4ddd7; --muted:#506465 }
+body { margin:0; background:#f6f7f3; color:var(--ink); font:16px/1.55 system-ui,sans-serif }
+main, header { width:min(1080px,92%); margin:auto }
+header, .row, nav, .actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header, .row { justify-content:space-between }
+header { padding:24px 0; border-bottom:1px solid var(--line) }
+.brand { font-size:20px; font-weight:800; letter-spacing:-.7px }
+.mark { display:inline-block; background:var(--ink); color:#a3f6c2; font:bold 18px monospace; padding:7px 8px; margin-right:10px; border-radius:9px }
+small, .hint { color:var(--muted); font-size:14px }
+h1,h2,h3,p { margin:0 0 14px }
+h1 { font-size:clamp(34px,5vw,55px); line-height:1.1; letter-spacing:-.055em; margin-top:36px }
+h2 { font-size:23px; line-height:1.2; letter-spacing:-.6px }
+h3 { font-size:17px }
+nav { margin:26px 0 18px; gap:8px }
+button,textarea { font:inherit; color:inherit }
+button { cursor:pointer; background:white; border:1px solid #cbd5ce; border-radius:10px; padding:10px 16px; font-size:14px; font-weight:650 }
+button:hover { border-color:var(--accent); background:#eff9f2 }
+button:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid #dd8129; outline-offset:3px }
+button[aria-pressed=true],.primary { color:white; background:var(--accent); border-color:var(--accent) }
+.primary:hover { background:#064d3e }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start }
+article,section { min-width:0; padding:clamp(18px,3vw,30px); border:1px solid var(--line); border-radius:18px; background:white }
+.tag { color:var(--accent); font:700 12px/1.5 ui-monospace,monospace; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:14px }
+.sim { margin:20px 0; padding:18px; border-radius:13px; background:#f2f5f2; border:1px solid #e0e7e2 }
+.sim .row { margin:10px 0 }
+.sim strong { font-size:20px }
+button:disabled { cursor:default; opacity:.55 }
+#feedback { margin-top:12px; color:var(--accent) }
+.sim hr { border:0; border-top:1px dashed #bacac2; margin:16px 0 }
+textarea { display:block; background:#fcfdfb; width:100%; min-height:150px; border:1px solid #abbcb2; border-radius:12px; padding:14px; margin:10px 0 16px; resize:vertical }
+label,summary { font-weight:650 }
+summary { cursor:pointer; color:var(--accent) }
+details { margin-top:16px }
+details p { margin-top:10px }
+section { margin:18px 0 0 }
+blockquote { background:var(--soft); border-left:4px solid var(--accent); margin:16px 0; padding:16px; border-radius:0 10px 10px 0; overflow-wrap:anywhere }
+.prompt { white-space:pre-wrap; overflow-wrap:anywhere }
+.check { display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-weight:400 }
+input[type=checkbox] { flex-shrink:0; width:18px; height:18px; margin:4px 0 0; accent-color:var(--accent) }
+#review .actions { margin-top:20px }
+#review h2 { scroll-margin:20px }
+footer { padding:26px 0; color:var(--muted); font-size:13px }
+[hidden] { display:none !important }
+@media(max-width:760px) {
+  .grid { grid-template-columns:1fr }
+  h1 { margin-top:22px }
+  header { padding:16px 0 }
+  nav button { flex:auto; padding:10px }
+  .sim { padding:14px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">−+</span>Diff Mentor</div>
+  <small id="progress" aria-live="polite">0 of 3 compared</small>
+</header>
+<main>
+  <h1>What would you tell the agent?</h1>
+  <p>Try the broken feature. Write a prompt that would help someone fix it.</p>
+  <nav id="cases" aria-label="Choose a practice case"></nav>
+  <div class="grid">
+    <article>
+      <p class="tag">Try the feature</p>
+      <h2 id="title"></h2>
+      <p id="task"></p>
+      <div id="simulation" class="sim"></div>
+      <div class="row">
+        <button id="reset" type="button">Reset example</button>
+        <button id="toggle" type="button">Try the fix</button>
+      </div>
+      <p id="mode" class="hint" aria-live="polite" style="margin:14px 0 0"></p>
+    </article>
+    <article>
+      <p class="tag">Rewrite the request</p>
+      <h2 id="original"></h2>
+      <label for="draft">Your prompt</label>
+      <textarea id="draft" placeholder="When I …"></textarea>
+      <div class="actions">
+        <button class="primary" id="compare">Compare my prompt</button>
+        <button id="copy">Copy draft</button>
+      </div>
+      <div class="hint" role="status" id="status"></div>
+      <details id="hint"><summary>Give me a hint</summary><p id="hintText"></p></details>
+    </article>
+  </div>
+  <section id="review" hidden>
+    <h2 id="reviewTitle" tabindex="-1">Check your wording</h2>
+    <div class="grid">
+      <div>
+        <h3>Your version</h3>
+        <p id="yourWords" class="prompt"></p>
+        <p class="hint">Tick each detail your draft already covers.</p>
+        <div id="checks"></div>
+        <p id="feedback" aria-live="polite"></p>
+      </div>
+      <div>
+        <h3>One possible version</h3>
+        <blockquote id="example"></blockquote>
+        <p id="why"></p>
+        <details id="depth"><summary id="term"></summary><p id="technical"></p><blockquote id="extension"></blockquote></details>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="revise">Revise my draft</button>
+      <button id="coach">Copy for Diff Mentor</button>
+      <button class="primary" id="next">Next case →</button>
+    </div>
+    <p class="hint" role="status" id="coachStatus"></p>
+    <textarea hidden readonly id="manual" aria-label="Coaching request to copy"></textarea>
+  </section>
+  <footer>Offline practice · Your drafts stay in this tab until you reload or close it. Feedback uses your own checklist. Copy a draft into Diff Mentor for individual coaching.</footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const cases = [
+  {
+    name: "Cart totals",
+    context: "I increased a $4 book to three copies, but the subtotal stayed at $4.",
+    title: "Three books, one price",
+    task: "Increase the quantity to three. Keep an eye on the subtotal.",
+    original: "Fix my cart.",
+    hint: "Choose numbers that make the mistake obvious. What should three $4 books cost?",
+    checks: ["Name the product price and quantity.", "Say what subtotal appears.", "Give the expected subtotal."],
+    example: "When I change a $4 book from one copy to three, the subtotal stays at $4. It should be $12. Verify that going back to one copy shows $4 again.",
+    why: "The example points to quantity. Whole-dollar prices also make rounding an unlikely explanation.",
+    term: "Go deeper · Line totals",
+    technical: "A line total is the price for one row of the cart. With no discounts, multiply each unit price by its own quantity, then add the rows. Testing a single row can miss a bug that uses the same quantity everywhere.",
+    extension: "Test three $4 books and one $2 pen together. The subtotal should be $14.",
+    view: '<div class="row"><strong>Field Notes</strong><span>$4 each</span></div><div class="row"><span>Copies</span><div><button id="minus" aria-label="Remove one copy">−</button> <strong id="qty">1</strong> <button id="plus" aria-label="Add one copy">+</button></div></div><hr><div class="row"><span>Subtotal</span><strong id="sum" aria-live="polite"></strong></div>',
+    setup() {
+      let quantity = 1;
+      function render() {
+        get("qty").textContent = quantity;
+        get("sum").textContent = "$" + (fixed ? 4 * quantity : 4);
+        get("minus").disabled = quantity === 1;
+      }
+      get("minus").onclick = () => { quantity = Math.max(1, quantity - 1); render(); };
+      get("plus").onclick = () => { quantity++; render(); };
+      render();
+      return render;
+    }
+  },
+  {
+    name: "Search results",
+    context: "The reply for cat arrived after the reply for cats and replaced the newer results.",
+    title: "Which reply should win?",
+    task: "Two searches are waiting. Deliver the reply for “cats” first, then the older reply for “cat”.",
+    original: "Make search better.",
+    hint: "The person typed “cats” last. Should a slower reply for “cat” be allowed to change the page?",
+    checks: ["Give the order of the two searches.", "Specify which reply arrives first.", "Explain which results should stay visible."],
+    example: "I search for “cat” and then “cats”. If the reply for “cat” arrives last, it replaces the newer results. Keep showing results for “cats” in that order of arrival.",
+    why: "The order of the replies turns an occasional problem into a repeatable test.",
+    term: "Go deeper · Race conditions",
+    technical: "A race condition makes the outcome depend on timing. Waiting until typing pauses can reduce requests, but two searches can still overlap. The newest query should own the screen.",
+    extension: "Test a late error from the first search too. It should leave the successful second result visible.",
+    view: '<div class="row"><span>Current search</span><strong>cats</strong></div><hr><div class="row"><span>Older request</span><button id="older">Deliver “cat”</button></div><div class="row"><span>Newer request</span><button id="newer">Deliver “cats”</button></div><hr><div id="results" aria-live="polite"></div>',
+    setup() {
+      const replies = [];
+      function render() {
+        const latest = fixed ? replies.find(reply => reply === "cats") : replies.at(-1);
+        get("results").textContent = latest ? "Showing results for “" + latest + "”" : "Waiting for “cats”…";
+      }
+      for (const [id, query] of [["older","cat"],["newer","cats"]]) {
+        get(id).onclick = () => {
+          replies.push(query);
+          get(id).disabled = true;
+          render();
+        };
+      }
+      render();
+      return render;
+    }
+  },
+  {
+    name: "Habit history",
+    context: "Checking Monday also marks Tuesday as done. The days should be independent.",
+    title: "Two days, one habit",
+    task: "Mark Monday done. Check Tuesday, then try changing one day without changing the other.",
+    original: "Build a habit tracker.",
+    hint: "What information should the app keep separately for Monday and Tuesday?",
+    checks: ["Identify a habit and two days.", "Describe changing one day.", "Explain what must stay unchanged."],
+    example: "Track reading separately for each date. If I mark Monday and Tuesday done and undo Monday, Tuesday should stay done.",
+    why: "A single yes or no can describe a checklist. Your example shows why a history needs a separate answer for each day.",
+    term: "Go deeper · Data models",
+    technical: "A data model describes the facts an app remembers. A set of dates per habit works for one completion a day. A water tracker may need several entries on the same date.",
+    extension: "Before building daily history, ask whether I need a single checkmark, a count, or a time for every event.",
+    view: '<strong>Read before bed</strong><hr><div class="row"><button id="mon">Monday</button><button id="tue">Tuesday</button></div><p id="days" aria-live="polite"></p>',
+    setup() {
+      const actions = [];
+      function render() {
+        const days = {mon:false, tue:false};
+        for (const id of actions) {
+          days[id] = !days[id];
+          if (!fixed) days.mon = days.tue = days[id];
+        }
+        for (const id of Object.keys(days)) {
+          get(id).setAttribute("aria-pressed", String(days[id]));
+        }
+        get("days").textContent = "Monday " + (days.mon ? "done" : "open") + " · Tuesday " + (days.tue ? "done" : "open");
+      }
+      for (const id of ["mon","tue"]) {
+        get(id).onclick = () => { actions.push(id); render(); };
+      }
+      render();
+      return render;
+    }
+  }
+];
+const drafts = cases.map(() => ({text:"", checks:[], compared:false}));
+let active = 0;
+let fixed = false;
+let renderExample;
+
+function showMode() {
+  get("mode").textContent = fixed ? "Fixed version · Same actions replayed" : "Original version";
+  get("toggle").textContent = fixed ? "Show original" : "Try the fix";
+  renderExample();
+}
+
+function resetExample() {
+  get("simulation").innerHTML = cases[active].view;
+  renderExample = cases[active].setup();
+  showMode();
+}
+
+function updateProgress() {
+  const count = drafts.filter(draft => draft.compared).length;
+  get("progress").textContent = count + " of " + cases.length + " compared";
+}
+
+function choose(index) {
+  active = index;
+  const current = cases[active];
+  fixed = false;
+  for (const [i, button] of Array.from(get("cases").children).entries()) {
+    button.setAttribute("aria-pressed", String(i === active));
+  }
+  get("title").textContent = current.title;
+  get("task").textContent = current.task;
+  get("original").textContent = "“" + current.original + "”";
+  get("draft").value = drafts[active].text;
+  get("hintText").textContent = current.hint;
+  get("hint").open = false;
+  get("depth").open = false;
+  get("status").textContent = "";
+  get("review").hidden = true;
+  resetExample();
+  updateProgress();
+}
+
+function updateFeedback() {
+  const missing = cases[active].checks.find((_, i) => !drafts[active].checks[i]);
+  get("feedback").textContent = missing
+    ? "First unchecked detail · " + missing
+    : "You covered all three details. Could someone verify the result from your words alone?";
+}
+
+function compareDraft() {
+  const draft = drafts[active];
+  if (!draft.text.trim()) {
+    get("status").textContent = "Write a sentence first, or open the hint.";
+    get("draft").focus();
+    return;
+  }
+  get("coachStatus").textContent = "";
+  get("manual").hidden = true;
+  draft.compared = true;
+  updateProgress();
+  const current = cases[active];
+  get("yourWords").textContent = draft.text;
+  for (const id of ["example","why","term","technical","extension"]) {
+    get(id).textContent = current[id];
+  }
+  get("checks").replaceChildren();
+  current.checks.forEach((text, i) => {
+    const label = document.createElement("label");
+    label.className = "check";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = Boolean(draft.checks[i]);
+    box.onchange = () => { draft.checks[i] = box.checked; updateFeedback(); };
+    label.append(box, text);
+    get("checks").append(label);
+  });
+  updateFeedback();
+  get("next").textContent = active === cases.length - 1 ? "Return to first case" : "Next case →";
+  get("review").hidden = false;
+  get("reviewTitle").focus();
+}
+
+cases.forEach((item, i) => {
+  const button = document.createElement("button");
+  button.textContent = item.name;
+  button.onclick = () => choose(i);
+  get("cases").append(button);
+});
+get("draft").oninput = event => {
+  drafts[active] = {text:event.target.value, checks:[], compared:false};
+  get("review").hidden = true;
+  get("status").textContent = "";
+  updateProgress();
+};
+get("copy").onclick = async () => {
+  const draft = get("draft");
+  if (!draft.value.trim()) {
+    get("status").textContent = "Write a prompt to copy first.";
+    draft.focus();
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    get("status").textContent = "Draft copied.";
+  } catch {
+    draft.select();
+    get("status").textContent = "Draft selected. Use your device’s Copy command.";
+  }
+};
+get("compare").onclick = compareDraft;
+get("coach").onclick = async () => {
+  const item = cases[active];
+  const request = [
+    "Use Diff Mentor to coach my practice attempt. Give me a hint before rewriting it.",
+    "Exercise: " + item.context,
+    "Original request: " + item.original,
+    "My draft: " + drafts[active].text
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(request);
+    get("coachStatus").textContent = "Copied the case and your draft. Paste after $diff-mentor in Codex or /diff-mentor in Claude Code.";
+  } catch {
+    const manual = get("manual");
+    manual.hidden = false;
+    manual.value = request;
+    manual.select();
+    get("coachStatus").textContent = "Copy the selected text and paste it after $diff-mentor or /diff-mentor.";
+  }
+};
+get("revise").onclick = () => get("draft").focus();
+get("next").onclick = () => {
+  choose((active + 1) % cases.length);
+  get("cases").children[active].focus();
+  get("cases").scrollIntoView({block:"start"});
+};
+get("reset").onclick = resetExample;
+get("toggle").onclick = () => { fixed = !fixed; showMode(); };
+choose(0);
+</script>
+</body>
+</html>

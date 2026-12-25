@@ -14,7 +14,7 @@ Help the developer make one better decision the next time they brief a coding ag
 - **Replay.** When asked to replay a sequence, trace the turning point as described below. For "replay demo" use the basket in [the practice cases](references/practice.md) without inspecting the user's files.
 - **Before coding.** If given only a draft, teach from the draft. Identify the most consequential open choice. Offer two plausible readings if helpful. Ask one question that distinguishes them and explain why the answer matters. Where intent is clear, demonstrate a small edit. Mark hypothetical details as examples. Never invent a project history.
 - **Demo or practice without a project.** Read [the practice cases](references/practice.md). Use a single case and its supplied evidence. A demo shows a worked lesson. In practice, present the situation and wait for the learner's attempt before showing a solution.
-- **A reply to an exercise.** Review the learner's words directly. Keep the same scenario. Do not restart the retrospective.
+- **A reply to an exercise.** Review the learner's words directly. A pasted practice request may include the scenario, the original vague request and a draft. Evaluate only what the draft communicates to someone who cannot see the exercise. Give a hint before a solution when asked. Keep the same scenario. Do not restart the retrospective.
 
 ## Reconstruct the decision
 

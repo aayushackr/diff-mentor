@@ -4,7 +4,17 @@
 
 You asked for a better app. Three messages later, the agent finally fixed the problem. Which detail helped it get there? Diff Mentor compares your request with the code, explains one technical idea, then lets you try that prompting skill on a different problem.
 
-[Try the demo](#try-it-in-under-a-minute) · [See a lesson](#a-lesson-in-one-minute) · [Use your own changes](#use-your-own-changes) · [Browse the practice cases](diff-mentor/references/practice.md)
+[Practice offline](#practice-in-your-browser) · [Try the demo](#try-it-in-under-a-minute) · [See a lesson](#a-lesson-in-one-minute) · [Use your own changes](#use-your-own-changes) · [Browse the practice cases](diff-mentor/references/practice.md)
+
+## Practice in your browser
+
+[Download the project ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html) in a browser. You can try three examples without an account or installation.
+
+- Change the quantity in a cart and watch the subtotal.
+- Make an older search reply arrive last.
+- Check one day in a habit tracker and watch what happens to the next day.
+
+Choose **Try the fix** to replay the same actions. Write your prompt, compare it with an example and check it yourself. The page keeps drafts in memory until you close or reload it. For individual feedback, select **Copy for Diff Mentor** and paste the exercise into your coding agent after invoking the skill.
 
 ## Try it in under a minute
 
