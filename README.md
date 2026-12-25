@@ -30,6 +30,33 @@ $diff-mentor demo
 /diff-mentor demo
 ```
 
+## Can you spot the missing detail?
+
+Try this without installing anything. An agent gets the request **“Fix the cart math.”** It rounds the subtotal to two decimal places. The shopper still sees $4 for three $4 items.
+
+What single sentence would you add to the request?
+
+<details>
+<summary>Compare your answer with the three-step replay</summary>
+
+> When I order several of the same thing, the cart counts just one. Three $4 items should total $12 before taxes or discounts.
+
+We checked the same input across three versions of a small example in Git.
+
+| Version | Calculation | Result |
+| --- | --- | ---: |
+| Original | Add the price once per row | $4 |
+| First attempt | Round the sum to two decimal places | $4 |
+| Second attempt | Multiply each price by its quantity before adding | $12 |
+
+**Why this example works** · Whole-dollar prices remove rounding from the puzzle. A quantity above one exposes the missing multiplication. You can help the agent narrow the cause even if you've never seen the code.
+
+Try the same habit on a hotel booking page. What numbers would you give an agent if a three-night stay cost the same as one night?
+
+</details>
+
+Run `$diff-mentor replay demo` or `/diff-mentor replay demo` for a guided version.
+
 ## A lesson in one minute
 
 Imagine your original request was “Fix my cart.” Your next message explained that books disappeared when you refreshed the page.
@@ -67,6 +94,7 @@ Run it in the conversation where the work happened. If you switched chats, paste
 
 | What you want to learn | Try this after `$diff-mentor` or `/diff-mentor` |
 | --- | --- |
+| Replay several attempts | Replay the last three commits from HEAD~3 to HEAD. Which follow-up narrowed the problem? Show the same example at each step. |
 | Describe a symptom | Compare HEAD with my working changes. Which detail in my follow-up clarified the bug? Explain it simply. |
 | Get a technical lesson | Compare the last commit with its parent. I know caching. Which edge case should I ask the agent to test next time? |
 | Improve a draft before coding | My draft is “Make checkout faster.” Ask me one question that makes this measurable. |
@@ -77,7 +105,7 @@ The skill uses the prompt and evidence available in the session. If an agent mis
 
 ## What gets installed
 
-[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a cart, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. The skill includes no executable hooks, tracking or background service.
+[SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. The skill includes no executable hooks, tracking or background service.
 
 ## Help improve the lessons
 

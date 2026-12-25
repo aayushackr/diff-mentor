@@ -57,3 +57,23 @@ These are fictional examples. Pick one that fits the user's interest. Default to
 **Example.** "Show a test that starts both searches, finishes the newer one first, then finishes the older one and checks that the newer results remain." For extra depth, consider a late error from the old request.
 
 **Transfer.** A map shows an old location after you switch cities. How would you test the order of updates?
+
+## Basket totals · replay demo
+
+Use this synthetic three-commit example for "replay demo". The quoted messages are fictional. The values below were checked on a local Git fixture with one row, unit price $4 and quantity 3. The learner needs no local repository.
+
+**First request.** "Fix the cart math."
+
+**Follow-up.** "The total is wrong when I order several of the same thing."
+
+| Snapshot | Calculation in `basket.py` | Result for three $4 items |
+| --- | --- | ---: |
+| Start | Add the price once per row | $4 |
+| First change | Round that sum to two decimal places | $4 |
+| Second change | Multiply each unit price by its quantity, then sum and round | $12 |
+
+**Coach.** "Several of the same thing" tells the agent which input exposes the problem. The first change addresses rounding. A whole-dollar example separates the effect of quantity from decimal precision. A line total is the contribution of one row to the basket. With no discounts, it equals unit price times quantity.
+
+**Example.** "The basket total is wrong when I order several of the same thing. Three $4 items should total $12 before taxes or discounts. Please check that case." For extra depth, test two different products together to catch code that applies one quantity to every row.
+
+**Transfer.** A booking app charges the same amount for one night and three nights. What example would isolate the error?

@@ -1,6 +1,6 @@
 ---
 name: diff-mentor
-description: Teach someone to write clearer coding prompts from a project change, a draft request, or a practice exercise. Use when they ask what they could have told an agent sooner, want to learn the technical idea behind a fix, or want feedback on their own prompt. Ordinary implementation and code review requests alone do not trigger this coaching.
+description: Teach someone to write clearer coding prompts from a project change, a draft request, or a practice exercise. Use when they ask what they could have told an agent sooner, want to replay multiple attempts, want to learn the technical idea behind a fix, or want feedback on their own prompt. Ordinary implementation and code review requests alone do not trigger this coaching.
 ---
 
 # Diff Mentor
@@ -10,6 +10,7 @@ Help the developer make one better decision the next time they brief a coding ag
 ## Choose the starting point
 
 - **After a change** (default). Use the original request, the project before and after, and any follow-ups. Find one detail that could have changed a decision or a test.
+- **Replay.** When asked to replay a sequence, trace the turning point as described below. For "replay demo" use the basket in [the practice cases](references/practice.md) without inspecting the user's files.
 - **Before coding.** If given only a draft, teach from the draft. Identify the most consequential open choice. Offer two plausible readings if helpful. Ask one question that distinguishes them and explain why the answer matters. Where intent is clear, demonstrate a small edit. Mark hypothetical details as examples. Never invent a project history.
 - **Demo or practice without a project.** Read [the practice cases](references/practice.md). Use a single case and its supplied evidence. A demo shows a worked lesson. In practice, present the situation and wait for the learner's attempt before showing a solution.
 - **A reply to an exercise.** Review the learner's words directly. Keep the same scenario. Do not restart the retrospective.
@@ -30,6 +31,14 @@ Identify which situation the evidence supports:
 - **Clear prompt worked.** Name the phrase that helped and show where else to use that pattern. Avoid manufacturing a flaw.
 
 A diff alone cannot establish the user's knowledge, actual retries, time saved or intent. If the final patch still misses a requirement, explain the gap instead of presenting the patch as the goal.
+
+## Replay the turning point
+
+For multiple attempts, find the smallest example that distinguishes the competing interpretations. Keep its inputs fixed. Inspect relevant intermediate changes inside the requested range, not just the endpoint diff. For a linear Git range use `git log --reverse --oneline START..FINISH -- path` and read the relevant patches. Check whether START is an ancestor first. For diverged branches or a history with merges, use the supplied sequence or compare supported snapshots without claiming a single order of attempts. Keep uncommitted changes outside a named commit range.
+
+Show the starting behavior, the decisive intermediate attempt and the outcome in a compact comparison. Cite a symbol or short commit for each. Mark values deduced from code as predictions. If no intermediate state is available, compare the endpoints and say which step is unknown. A commit is evidence of a change, not proof that the user prompted it.
+
+Pick the earliest phrase that would distinguish the desired behavior. If the user supplied follow-ups, quote the useful words and explain what competing interpretation they rule out. Distinguish information available at the start from facts learned later. Show one revised request with a check and give a reusable cue. Integrate these into the lesson once.
 
 ## Build a short lesson
 
