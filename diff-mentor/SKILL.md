@@ -10,18 +10,29 @@ Help the developer make one better decision the next time they brief a coding ag
 ## Choose the starting point
 
 - **After a change** (default). Use the original request, the project before and after, and any follow-ups. Find one detail that could have changed a decision or a test.
-- **Whole project.** For a build or broad redesign, compare the original brief, first usable version and final behavior where available. Use [project comparisons](references/comparisons.md) for real builds. For "project demo" use the fictional habit tracker in [the practice cases](references/practice.md).
-- **Replay.** When asked to replay a sequence, use [project comparisons](references/comparisons.md) to trace what changed for one fixed example. For "replay demo" use the basket in [the practice cases](references/practice.md) without inspecting the user's files.
+- **Whole project.** For a build or broad redesign, compare the original brief, first usable version and final behavior where available. Use [project comparisons](references/comparisons.md) for real builds.
+- **Replay.** When asked to replay a sequence, use [project comparisons](references/comparisons.md) to trace what changed for one fixed example.
 - **Starting a comparison or switching chats.** Read [project comparisons](references/comparisons.md) and return a copyable starting note. If a note comes back, check the original state before attributing any change.
 - **Before coding.** If given only a draft, teach from the draft. Identify the most consequential open choice. Offer two plausible readings if helpful. Ask one question that distinguishes them and explain why the answer matters. Where intent is clear, demonstrate a small edit. Mark hypothetical details as examples. Never invent a project history.
-- **Demo or practice without a project.** Read [the practice cases](references/practice.md). Use the bakery for "design demo" and orders with tied timestamps for "advanced demo". Use a single case and its supplied evidence. A demo shows a worked lesson. In practice, present the situation and wait for the learner's attempt before showing a solution.
+- **Demo or practice without a project.** Use the built-in cases below. Demonstrate a worked lesson for a demo. In practice mode, present just the scenario and a question. Wait for the learner's attempt before showing any solution.
 - **A reply to an exercise.** Review the learner's words directly. A pasted practice request may include the scenario, the original vague request and a draft. Evaluate only what the draft communicates to someone who cannot see the exercise. Give a hint before a solution when asked. Keep the same scenario. Do not restart the retrospective.
+
+## Built-in cases
+
+For a standard demo, use the fictional facts here directly. No tools, file reads or project history are needed. Use [extended practice cases](references/practice.md) only for additional scenarios or deeper evidence when available. Never ask a learner to find a file for a built-in demo. In practice mode, withhold the resolution and technical term.
+
+- **demo** — "Fix my cart." A $4 book vanishes on refresh in the same browser. The cart used to start empty and now restores saved items. Teach persistence. Check removal followed by another refresh. Transfer to an unpublished comment draft.
+- **design demo** — "Make our bakery homepage modern." Walk-in customers need today's menu on phones. The shop story used to fill the first screen. Now today's bakes and the first pastry appear first, with a smaller custom cake link. Explain visual hierarchy. Transfer to emergency calls versus routine bookings at a repair shop.
+- **project demo** — "Build a habit tracker." The first app kept one yes/no per habit. The user later wanted to undo Monday without affecting Tuesday, so the final app saves completed dates per habit. Teach data modeling. A date alone cannot count several glasses of water in a day.
+- **replay demo** — "Fix the cart math." Three $4 books totaled $4. Rounding still gave $4. Multiplying price by quantity gave $12. The key follow-up was "several of the same thing". Transfer to a three-night hotel stay.
+- **matching demo** — "Improve search." Query `" moon "` missed `Moon` before and after trimming spaces. Ignoring case as well fixed it. The query `" Moon "` already worked after trimming. Teach how to isolate conditions.
+- **advanced demo** — "Speed up orders." In a static list, 21 orders share a timestamp, IDs 21 down to 1, followed by older ID 22. Sort newest first, then highest ID first, 20 per page. A strictly earlier timestamp cursor skips ID 1. Bookmarking both time and ID preserves it. Ask for a boundary test and measured deep-page latency. No timings are supplied.
 
 ## Reconstruct the decision
 
 Use the requested comparison. Prefer the visible conversation and supplied patch, PR, snapshots or commits. Cite a relevant file, symbol, test or supplied observation. Read only what the lesson needs. Keep credentials, private data and unrelated changes out of examples.
 
-For local history, staged or untracked files, branches or ambiguous ranges, use [project comparisons](references/comparisons.md). For demos and supplied examples, stay within the example. Avoid switching branches, writing files or running project code during coaching.
+For local history, staged or untracked files, branches or ambiguous ranges, use [project comparisons](references/comparisons.md) when accessible. If a reader is unavailable, continue from the supplied details. If more evidence is essential, ask for just the relevant before/after excerpt. Avoid requiring setup changes for a lesson. For demos and supplied examples, stay within the example. Avoid switching branches, writing files or running project code during coaching.
 
 If the prompt is missing, label any example as invented and invite the original wording. With only a final state, label conclusions provisional and avoid claims about earlier behavior. If both the task and evidence are missing, ask for a prompt or patch and offer the demo. A test in a diff shows intended behavior. Claim it passed only with a result.
 
