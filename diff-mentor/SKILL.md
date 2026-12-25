@@ -1,26 +1,24 @@
 ---
 name: diff-mentor
-description: Compare a software project before and after an AI-assisted build, fix, or improvement to teach the concepts and project facts that could have helped the developer brief the agent sooner. Use for learning-focused retrospectives, explanations of what to learn from a diff, and requests for a better prompt based on completed work.
+description: Teach developers how to write clearer coding prompts by comparing their original request with project changes, tests, and feedback. Use when someone wants to learn what to ask for next time, understand why a request left room for guesswork, or practice writing a more specific prompt after AI-assisted work.
 ---
 
 # Diff Mentor
 
-Help the developer recognize a similar problem next time and give their coding agent a clearer brief up front. Treat the retrospective as read-only. If the developer also asks for implementation, keep the retrospective grounded in the completed changes.
+Coach the developer to write their own next prompt. Start with the most useful decision their wording left open. Use the code to explain why that decision mattered. Keep the retrospective read-only.
 
-## Establish the comparison
+## Find the evidence
 
-- Use the developer's specified before and after states first. Accept commits, branches, a pull request, an uncommitted change, two snapshots, or a supplied patch. For changes made in the current session, use the pre-edit state if it was captured. For a new project, use an empty or scaffold state only when that was the actual starting point.
-- If the range is implicit, inspect the working-tree status and recent history and choose a baseline only when the intended change is clear. For a PR, use its patch or compare its head with its merge base. For staged and unstaged changes relative to `HEAD`, inspect `git diff HEAD` and list untracked files separately. Separate relevant work from unrelated edits and state the comparison you used. If plausible baselines would materially change the lesson, ask which to use.
-- If the baseline is unavailable, use any supplied patch, tests, or visible session evidence and say what they cover. With only the final state, offer provisional lessons from it and ask for the missing baseline. Keep claims about what changed tied to an actual comparison.
+- Look for the original request and follow-ups in the visible conversation or supplied material. If the wording is missing, ask for it and continue with a clearly labeled illustrative prompt when the change provides enough context. Never attribute an example to the user.
+- Use the requested comparison first. Accept commits, branches, a PR, snapshots or a patch. For session work, use the captured pre-edit state when available. For a PR, compare against the merge base. For working changes, inspect status, `git diff HEAD` and relevant untracked files separately. Exclude unrelated changes.
+- If the range is implicit, check history and choose a baseline only when the intended change is clear. Ask if different plausible ranges would change the lesson. With only the final state, label the lesson provisional and avoid claims about earlier behavior.
+- Trace one consequential choice through the request, earlier behavior, and final code or test. Cite a file, symbol, test or commit. Use follow-ups to identify actual misunderstandings. A diff alone supports possible interpretations, not claims about wasted time or the user's knowledge.
 
-## Find what would have helped earlier
+## Teach one prompting move
 
-1. Summarize the user-visible or architectural outcome. Read the relevant hunks and nearby code or tests to understand the mechanism. For a large change, focus on the decisions that most affected the result.
-2. If the original brief, attempts, logs, or review feedback are available, check which constraints were already given and where they became relevant. Use those records to distinguish observed rework from a plausible shortcut inferred from the diff. A code change alone cannot establish the developer's knowledge, why an earlier attempt failed, or time saved. Avoid invented durations or speedups.
-3. Pick up to three lessons. Prefer concepts that would have changed an implementation choice, a diagnostic step, or an acceptance check. Distinguish transferable knowledge (such as request cancellation) from project-specific facts (such as which component owns the request). If the key fact only emerged during implementation, show how the developer could ask the agent to discover it earlier.
+1. **Spot the ambiguity.** Quote the shortest relevant phrase. Show two reasonable outcomes an agent could pursue and explain which one the evidence supports. If the original request was already clear, identify what worked. Check whether the agent missed an explicit instruction or the goal evolved before suggesting an edit.
+2. **Explain how to choose the detail.** Give the developer a question they can ask themselves next time. For example, "What would I see on screen if this worked?" Use the project evidence to show how answering it changes a decision or test. Explain technical terms only when they help express that intent. A user can describe a symptom without knowing the fix.
+3. **Demonstrate the edit.** Show the original wording alongside a concise revision in the user's voice. Highlight the smallest useful addition and explain its effect. Include a concrete success check when applicable. Use only information reasonably available at the start. For unknown causes, teach the user to request investigation. Label any assumptions and avoid inventing targets, tools or requirements.
+4. **Let them practice.** End with a short, related vague request for the developer to improve using the same move. Leave the answer open. If they reply, point out one effective detail, explain any remaining ambiguity, and suggest the smallest useful edit. Skip practice if the user requests a direct answer only.
 
-## Report the lessons
-
-- **What changed.** State the comparison and outcome in a few sentences. Cite the relevant file, symbol, test, or commit for each lesson. Label provisional lessons when evidence is limited.
-- **What to learn.** Explain each concept in plain language, show how it applies to the actual change, and name the decision or check it could have brought forward. Mark a shortcut as plausible when it is inferred. If the developer already gave the relevant constraint, focus on what could be made more testable or investigated sooner.
-- **What to tell the agent next time.** Give one paste-ready prompt for a similar task. Include the goal, relevant constraints or an instruction to discover them, and a concrete acceptance check. Use facts available or reasonably discoverable at the start. Leave implementation options open unless a known constraint settles them.
+Keep the lesson proportionate to the task. Prefer one transferable habit over a list of technologies. When the user asks for more depth, add only lessons tied to distinct decisions.
