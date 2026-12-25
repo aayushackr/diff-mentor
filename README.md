@@ -91,6 +91,8 @@ If you deliberately changed your mind about offline support, say so. Diff Mentor
 
 </details>
 
+**When the agent can’t read your files**, paste short snippets into **What happened before?** and **What happens now?**. Add an intermediate attempt if you have one. **See changed lines** compares each step locally and keeps indentation. Remove sensitive details and check the preview before copying. A changed line alone cannot tell you whether a test passed.
+
 ## Use your own changes
 
 Run Diff Mentor in the chat where you built the feature. If the original request or follow-ups are missing, paste them with a patch, two snapshots, a PR or a Git range.
