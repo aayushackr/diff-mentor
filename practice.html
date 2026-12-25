@@ -46,7 +46,12 @@ details { margin-top:16px }
 details p { margin-top:10px }
 section { margin:18px 0 0 }
 blockquote { background:var(--soft); border-left:4px solid var(--accent); margin:16px 0; padding:16px; border-radius:0 10px 10px 0; overflow-wrap:anywhere }
-.prompt { white-space:pre-wrap; overflow-wrap:anywhere }
+.prompt { white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext }
+del { color:#792f20; background:#ffebe5; text-decoration-thickness:1.5px }
+ins { color:#084832; background:#caf5de; text-underline-offset:3px }
+#personalChanges { padding:14px; background:#f6f7f3; border-radius:12px; margin-bottom:14px }
+#personalChanges .prompt { max-height:16em; overflow:auto }
+#personalChanges h3 { font-size:15px; margin-bottom:4px }
 .check { display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-weight:400 }
 input[type=checkbox] { flex-shrink:0; width:18px; height:18px; margin:4px 0 0; accent-color:var(--accent) }
 #review .actions { margin-top:20px }
@@ -104,6 +109,13 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
       </select>
       <label for="revision">Your second attempt (optional)</label>
       <textarea id="revision" placeholder="After an error, let me correct just that field and resubmit."></textarea>
+      <div id="personalChanges" hidden>
+        <h3>First attempt</h3>
+        <p class="prompt" id="oldDraft"></p>
+        <h3>Second attempt</h3>
+        <p class="prompt" id="newDraft"></p>
+        <p class="hint" id="editNote"></p>
+      </div>
       <label for="preview">Review before copying</label>
       <textarea id="preview" readonly placeholder="Add your request or an observation to get started."></textarea>
       <button id="copyProject" class="primary" disabled>Copy coaching request</button>
@@ -146,6 +158,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
         </div>
         <h3 id="versionTitle">Your version</h3>
         <p id="yourWords" class="prompt"></p>
+        <p id="reviewNote" class="hint" hidden></p>
         <p class="hint">Tick each detail your draft already covers.</p>
         <div id="checks"></div>
         <p id="feedback" aria-live="polite"></p>
@@ -475,6 +488,91 @@ function offerTransfer(item, draft) {
   if (draft.choice !== undefined) showAnswer(draft.choice);
 }
 
+const segmenter = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter(undefined, {granularity: "word"})
+  : null;
+
+function words(text) {
+  if (text.length > 12000) return null;
+  const chunks = segmenter ? segmenter.segment(text) : text.matchAll(/\s+|[^\s]+/gu);
+  const tokens = [];
+  for (const chunk of chunks) {
+    const part = segmenter ? chunk.segment : chunk[0];
+    if (/^\s+$/u.test(part) && tokens.length) {
+      tokens[tokens.length - 1].space += part;
+    } else {
+      tokens.push({part, space: ""});
+      if (tokens.length > 500) return null;
+    }
+  }
+  return tokens;
+}
+
+// Pair words in their original order. Cap the table size for long pasted prompts.
+function alignWords(before, after) {
+  const rows = Array.from({length: before.length + 1}, () => new Uint16Array(after.length + 1));
+  for (let i = before.length - 1; i >= 0; i--) {
+    for (let j = after.length - 1; j >= 0; j--) {
+      rows[i][j] = before[i].part === after[j].part
+        ? 1 + rows[i + 1][j + 1]
+        : Math.max(rows[i + 1][j], rows[i][j + 1]);
+    }
+  }
+  let i = 0;
+  let j = 0;
+  while (i < before.length && j < after.length) {
+    if (before[i].part === after[j].part) {
+      before[i].same = true;
+      after[j].same = true;
+      i++;
+      j++;
+    } else if (rows[i + 1][j] >= rows[i][j + 1]) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+}
+
+function renderWords(container, tokens, tag) {
+  container.replaceChildren();
+  for (const token of tokens) {
+    if (token.same) {
+      container.append(token.part);
+    } else {
+      const changed = document.createElement(tag);
+      changed.textContent = token.part;
+      container.append(changed);
+    }
+    if (token.space) container.append(token.space);
+  }
+}
+
+function showEdits(before, after, first, revision, note) {
+  first.textContent = before;
+  revision.textContent = after;
+  if (before === after) {
+    note.textContent = "Both drafts have the same wording.";
+    return;
+  }
+  const left = words(before);
+  const right = words(after);
+  if (!left || !right) {
+    note.textContent = "Long drafts are shown in full without highlights.";
+    return;
+  }
+  alignWords(left, right);
+  renderWords(first, left, "del");
+  renderWords(revision, right, "ins");
+  if (left.some(token => !token.same)) {
+    note.textContent = "Check the removed words. Did any requirement disappear?";
+  } else if (right.some(token => !token.same)) {
+    note.textContent = "Which added words make the outcome easier to check?";
+  } else {
+    note.textContent = "Only spacing changed.";
+  }
+}
+
 function compareDraft() {
   const draft = drafts[active];
   if (!draft.text.trim()) {
@@ -488,13 +586,17 @@ function compareDraft() {
   const revised = draft.firstText !== draft.text;
   get("firstAttempt").hidden = !revised;
   get("coach").textContent = revised ? "Copy both for Diff Mentor" : "Copy for Diff Mentor";
-  get("firstWords").textContent = draft.firstText;
+  get("reviewNote").hidden = !revised;
   get("versionTitle").textContent = revised ? "Your revision" : "Your version";
   draft.compared = true;
   updateProgress();
   const current = cases[active];
   offerTransfer(current.transfer, draft);
-  get("yourWords").textContent = draft.text;
+  if (revised) {
+    showEdits(draft.firstText, draft.text, get("firstWords"), get("yourWords"), get("reviewNote"));
+  } else {
+    get("yourWords").textContent = draft.text;
+  }
   for (const id of ["example","why","term","technical","extension"]) {
     get(id).textContent = current[id];
   }
@@ -551,7 +653,9 @@ function updateRequest() {
   const initial = get("brief").value.trim();
   const revision = get("revision").value.trim();
   let lead = "Coach me on this project description. Use only the observations below. Flag missing evidence and separate later discoveries from what I knew at the start.";
+  get("personalChanges").hidden = !(initial && revision);
   if (initial && revision) {
+    showEdits(initial, revision, get("oldDraft"), get("newDraft"), get("editNote"));
     lead = "Compare my original request with my second attempt. What became easier to verify? Flag any requirement I lost or changed. Keep later discoveries separate.";
   } else if (notes.length === 1 && (initial || revision)) {
     lead = "Coach me on this draft before coding.";

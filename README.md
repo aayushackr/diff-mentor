@@ -41,7 +41,7 @@ Start a new session in that project. Choose one command for your agent.
 
 1. Trigger the problem and choose **Try the fix** to replay the same actions.
 2. Write your prompt. Compare it with an example and check which details you included.
-3. Choose **Revise my draft** and compare again to see your first attempt alongside the revision.
+3. Choose **Revise my draft** and compare again to see additions underlined and removed words crossed out. Look for useful details that disappeared.
 4. Open **Can you use this idea in a different project?** Choose a prompt for a new scenario. Each choice explains which mistake the suggested check would catch or miss.
 
 For personal feedback, select **Copy both for Diff Mentor**. Paste the result after `$diff-mentor` or `/diff-mentor`. The agent can point out a useful detail you added or a requirement you accidentally dropped. Drafts stay in this tab until you reload or close it.
@@ -59,7 +59,7 @@ For personal feedback, select **Copy both for Diff Mentor**. Paste the result af
 
 </details>
 
-**Bring your own example.** Choose **My project** and enter what you asked for, what happened and what you clarified later. Choose plain language, technical depth or a hint. Review the request before copying it into your agent. You can also enter just a draft before coding, or add your own second attempt to check whether you lost a requirement.
+**Bring your own example.** Choose **My project** and enter what you asked for, what happened and what you clarified later. Choose plain language, technical depth or a hint. Review the request before copying it into your agent. You can also enter just a draft before coding, or add a second attempt to compare the wording. Long drafts display in full without highlighting.
 
 ## Use your own changes
 
