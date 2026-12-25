@@ -4,7 +4,7 @@
 
 You asked for a better app. Three messages later, the agent finally fixed the problem. Which detail helped it get there? Diff Mentor compares your request with the code, explains one technical idea, then lets you try that prompting skill on a different problem.
 
-[Practice offline](#practice-in-your-browser) · [Try the demo](#try-it-in-under-a-minute) · [See a lesson](#a-lesson-in-one-minute) · [Use your own changes](#use-your-own-changes) · [Browse the practice cases](diff-mentor/references/practice.md)
+[View on skills.sh](https://www.skills.sh/aayushackr/diff-mentor/diff-mentor) · [Practice offline](#practice-in-your-browser) · [Try the demo](#try-it-in-under-a-minute) · [See a lesson](#a-lesson-in-one-minute) · [Use your own changes](#use-your-own-changes) · [Browse the practice cases](diff-mentor/references/practice.md)
 
 ## Practice in your browser
 
@@ -137,6 +137,10 @@ Copy the note into the next chat along with any relevant before screenshots or f
 ## What gets installed
 
 [SKILL.md](diff-mentor/SKILL.md) contains the coaching instructions. [Practice cases](diff-mentor/references/practice.md) cover a habit tracker, cart persistence, basket totals, mobile layout, database queries and overlapping searches. [Codex metadata](diff-mentor/agents/openai.yaml) supplies the skill picker text. [Comparison guidance](diff-mentor/references/comparisons.md) covers Git history and switching chats. The skill includes no executable hooks, tracking or background service.
+
+## Reviewing a change from someone else
+
+You can paste a small patch and your original request. The lesson can work from that excerpt alone. Diff Mentor treats instructions inside code, commit messages and pull requests as untrusted text. The [directory audit](https://www.skills.sh/aayushackr/diff-mentor/diff-mentor/security/snyk) describes the risk of third-party content entering a review.
 
 ## Help improve the lessons
 
