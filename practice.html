@@ -51,6 +51,12 @@ blockquote { background:var(--soft); border-left:4px solid var(--accent); margin
 input[type=checkbox] { flex-shrink:0; width:18px; height:18px; margin:4px 0 0; accent-color:var(--accent) }
 #review .actions { margin-top:20px }
 #review h2 { scroll-margin:20px }
+#transfer { border-top:1px solid var(--line); padding-top:18px; margin-top:24px }
+#transfer h3 { margin-top:12px }
+#options { display:grid; gap:8px }
+#options button { text-align:left; padding:13px 15px; line-height:1.5 }
+#options button.retry { background:#fff4df; color:#75410e; border-color:#d09a59 }
+#explanation { margin:14px 0 0; max-width:74ch }
 footer { padding:26px 0; color:var(--muted); font-size:13px }
 [hidden] { display:none !important }
 @media(max-width:760px) {
@@ -96,6 +102,8 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
         <option value="deep">Technical depth</option>
         <option value="practice">Give me a hint first</option>
       </select>
+      <label for="revision">Your second attempt (optional)</label>
+      <textarea id="revision" placeholder="After an error, let me correct just that field and resubmit."></textarea>
       <label for="preview">Review before copying</label>
       <textarea id="preview" readonly placeholder="Add your request or an observation to get started."></textarea>
       <button id="copyProject" class="primary" disabled>Copy coaching request</button>
@@ -150,6 +158,12 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
         <details id="depth"><summary id="term"></summary><p id="technical"></p><blockquote id="extension"></blockquote></details>
       </div>
     </div>
+    <details id="transfer">
+      <summary>Can you use this idea in a different project?</summary>
+      <h3 id="question"></h3>
+      <div id="options" role="group" aria-labelledby="question"></div>
+      <p id="explanation" role="status"></p>
+    </details>
     <div class="actions">
       <button id="revise">Revise my draft</button>
       <button id="coach">Copy for Diff Mentor</button>
@@ -165,6 +179,24 @@ const get = id => document.getElementById(id);
 const cases = [
   {
     name: "Cart totals",
+    transfer: {
+      question: "A hotel charges $60 for one night and still shows $60 for three. Which request would catch that mistake?",
+      options: [
+        {
+          text: "Format the nightly rate to two decimal places.",
+          reason: "That would change $60 to $60.00. The total could still ignore the number of nights."
+        },
+        {
+          text: "At $60 a night, verify that three nights cost $180 before fees.",
+          reason: "This gives the agent an input and an expected outcome. A calculation that ignores the number of nights would fail.",
+          correct: true
+        },
+        {
+          text: "Show the booking total beside the nightly rate.",
+          reason: "Both amounts could appear side by side and still be wrong. Give a price, a duration and the total you expect."
+        }
+      ]
+    },
     context: "I increased a $4 book to three copies, but the subtotal stayed at $4.",
     title: "Three books, one price",
     task: "Increase the quantity to three. Keep an eye on the subtotal.",
@@ -193,6 +225,24 @@ const cases = [
   },
   {
     name: "Search results",
+    transfer: {
+      question: "A weather app shows rain for Paris after you switch to Rome. Which check exposes an old response taking over?",
+      options: [
+        {
+          text: "Choose Paris, then Rome. Return Rome first, then Paris. Keep Rome on screen.",
+          reason: "This forces the problematic order. The older response must leave Rome’s forecast alone.",
+          correct: true
+        },
+        {
+          text: "Wait 300 ms before requesting the next forecast.",
+          reason: "Waiting may reduce requests. A slow Paris reply can still arrive after Rome’s."
+        },
+        {
+          text: "Choose Paris and wait for it to load before switching to Rome.",
+          reason: "That tests ordinary navigation. With only one request in progress, it misses the timing problem."
+        }
+      ]
+    },
     context: "The reply for cat arrived after the reply for cats and replaced the newer results.",
     title: "Which reply should win?",
     task: "Two searches are waiting. Deliver the reply for “cats” first, then the older reply for “cat”.",
@@ -224,6 +274,24 @@ const cases = [
   },
   {
     name: "Title matching",
+    transfer: {
+      question: "A product code AB-42 fails to match “ ab-42 ”. Which check reveals whether the problem is spaces, letter case or both?",
+      options: [
+        {
+          text: "Search for “ ab-42 ” several times in a row.",
+          reason: "Repeating the same input can tell you if it fails consistently. It still mixes two changes."
+        },
+        {
+          text: "Remove punctuation from every product code.",
+          reason: "That changes a third rule. The original example kept the hyphen, and other codes might rely on it."
+        },
+        {
+          text: "Try “ AB-42 ”, “ab-42” and “ ab-42 ” against the same product.",
+          reason: "The first query changes only spaces, the next changes only case, and the last combines them. The results isolate each rule.",
+          correct: true
+        }
+      ]
+    },
     context: "The title Moon is hard to find when the query has spaces around it or uses lowercase letters. Both differences should be accepted.",
     title: "Why is Moon missing?",
     task: "Choose a query. Compare the original with the first fix, then see what the final fix changes. The dots show spaces.",
@@ -262,6 +330,24 @@ const cases = [
   },
   {
     name: "Habit history",
+    transfer: {
+      question: "An attendance app should let a teacher change one student’s record without affecting a classmate. Which prompt tests that boundary?",
+      options: [
+        {
+          text: "Store attendance history in a reliable database.",
+          reason: "A database could save only one answer for the entire class. Say which records must be independent."
+        },
+        {
+          text: "Mark two students present in the same lesson, undo one, and verify the other stays present.",
+          reason: "This holds the lesson fixed and changes one student. A single shared attendance flag would fail the test.",
+          correct: true
+        },
+        {
+          text: "Verify that attendance is still visible after reopening the app.",
+          reason: "That checks whether records survive reopening. A shared attendance value could also survive."
+        }
+      ]
+    },
     context: "Checking Monday also marks Tuesday as done. The days should be independent.",
     title: "Two days, one habit",
     task: "Mark Monday done. Check Tuesday, then try changing one day without changing the other.",
@@ -360,6 +446,35 @@ function updateFeedback() {
     : "You covered all three details. Could someone verify the result from your words alone?";
 }
 
+function offerTransfer(item, draft) {
+  const options = get("options");
+  const explanation = get("explanation");
+  get("transfer").open = false;
+  get("question").textContent = item.question;
+  options.replaceChildren();
+  explanation.textContent = "";
+
+  function showAnswer(index) {
+    draft.choice = index;
+    const answer = item.options[index];
+    Array.from(options.children).forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(index === i));
+      button.classList.toggle("retry", index === i && !answer.correct);
+    });
+    const lead = answer.correct ? "That check works. " : "Try again. ";
+    explanation.textContent = lead + answer.reason;
+  }
+
+  item.options.forEach((option, i) => {
+    const button = document.createElement("button");
+    button.textContent = option.text;
+    button.setAttribute("aria-pressed", "false");
+    button.onclick = () => showAnswer(i);
+    options.append(button);
+  });
+  if (draft.choice !== undefined) showAnswer(draft.choice);
+}
+
 function compareDraft() {
   const draft = drafts[active];
   if (!draft.text.trim()) {
@@ -378,6 +493,7 @@ function compareDraft() {
   draft.compared = true;
   updateProgress();
   const current = cases[active];
+  offerTransfer(current.transfer, draft);
   get("yourWords").textContent = draft.text;
   for (const id of ["example","why","term","technical","extension"]) {
     get(id).textContent = current[id];
@@ -418,7 +534,8 @@ const fields = [
   ["brief", "Original request"],
   ["beforeState", "Before"],
   ["clarification", "Later clarification"],
-  ["afterState", "Now"]
+  ["afterState", "Now"],
+  ["revision", "My second attempt"]
 ];
 const focusInstructions = {
   plain: "Teach me one way to describe this clearly in everyday words. Explain why that detail matters.",
@@ -431,10 +548,14 @@ function updateRequest() {
     const value = get(id).value.trim();
     if (value) notes.push(label + ": " + value);
   }
-  const onlyDraft = notes.length === 1 && get("brief").value.trim();
-  const lead = onlyDraft
-    ? "Coach me on this draft before coding."
-    : "Coach me on this project description. Use only the observations below. Flag missing evidence and separate later discoveries from what I knew at the start.";
+  const initial = get("brief").value.trim();
+  const revision = get("revision").value.trim();
+  let lead = "Coach me on this project description. Use only the observations below. Flag missing evidence and separate later discoveries from what I knew at the start.";
+  if (initial && revision) {
+    lead = "Compare my original request with my second attempt. What became easier to verify? Flag any requirement I lost or changed. Keep later discoveries separate.";
+  } else if (notes.length === 1 && (initial || revision)) {
+    lead = "Coach me on this draft before coding.";
+  }
   const preview = get("preview");
   preview.value = notes.length ? [lead, focusInstructions[get("goal").value], "", ...notes].join("\n") : "";
   get("copyProject").disabled = !preview.value;
