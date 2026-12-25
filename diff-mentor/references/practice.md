@@ -10,7 +10,7 @@ These are fictional examples. Pick one that fits the user's interest. Default to
 
 **Evidence.** In the sample `Cart` component, the initial list changed from `[]` to `readSavedCart()`. The updated component also saves the list after edits. No test result is supplied.
 
-**Coach.** "Fix" could mean quantity, totals or lost items. Teach the learner to name the action that exposes the problem and the result that should survive it. Persistence means keeping data beyond the lifetime of the current page. A reload check alone says nothing about sharing a cart across devices.
+**Coach.** "Fix" could mean quantity, totals or lost items. Teach the learner to name the action that exposes the problem and the result that should survive it. Persistence means keeping data beyond the lifetime of the current page. A reload check alone says nothing about sharing a cart across devices. If the user asks about closing a tab and opening a fresh one, the test must include that exact sequence. Data kept only for the current tab can survive reloads.
 
 **Example.** "Add a book, reload the page in the same browser and check that the book is still in the cart." A deeper check is to remove the book and reload again to catch an old saved copy.
 
