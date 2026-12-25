@@ -35,6 +35,21 @@ Start a new session in that project. Choose one command for your agent.
 | `$diff-mentor advanced demo` | `/diff-mentor advanced demo` | Catch a missing order in a pagination optimization |
 | `$diff-mentor matching demo` | `/diff-mentor matching demo` | Isolate two problems in one search query |
 
+## A lesson from building Diff Mentor
+
+We ran `$diff-mentor design demo` in a read-only Codex CLI session. Codex recognized the skill, but the local file reader was unavailable. The demo asked us to paste the bakery example by hand.
+
+| What changed | What the learner saw |
+| --- | --- |
+| [Earlier version](https://github.com/aayushackr/diff-mentor/blob/416ea5ffa1d4f6796a4df5c2709cd9be32d34641/diff-mentor/SKILL.md) needed a separate file for the example. | The lesson stopped before it began. |
+| [Revised version](https://github.com/aayushackr/diff-mentor/commit/b93f96400ad26d5bff62284129d8b074c2cd0768) included the essential facts in the main instructions. | The same command explained why a bakery should show today's menu first and offered a practice question. |
+
+The design lesson had a hidden **dependency**. It relied on the agent being able to read another file. Here’s how you could ask for that behavior next time.
+
+> Once the skill loads, the first demo should work even when the agent can't open any more files. Test it in that situation. The learner should get an example and a practice question without extra setup.
+
+The same question helps with other projects. If the map on a restaurant website fails to load, can a visitor still find the address?
+
 ## Practice in your browser
 
 [Download the ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html). Try a cart, overlapping search replies, title matching or a habit tracker. The page works offline.
