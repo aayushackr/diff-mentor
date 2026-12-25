@@ -12,7 +12,7 @@
 
 In this example the cart now saves its contents between page loads. That technical idea is called **persistence**. Want a more revealing test? Remove the book, refresh again and check that it stays removed.
 
-[Practice offline](#practice-in-your-browser) · [Use your own changes](#use-your-own-changes) · [View on skills.sh](https://www.skills.sh/aayushackr/diff-mentor/diff-mentor)
+[Try a one-minute challenge](CHALLENGES.md) · [Practice offline](#practice-in-your-browser) · [Use your own changes](#use-your-own-changes) · [View on skills.sh](https://www.skills.sh/aayushackr/diff-mentor/diff-mentor)
 
 ## Install
 
@@ -57,7 +57,7 @@ The same question helps with other projects. If the map on a restaurant website 
 1. Trigger the problem and choose **Try the fix** to replay the same actions.
 2. Write your prompt. Compare it with an example and check which details you included.
 3. Choose **Revise my draft** and compare again to see additions underlined and removed words crossed out. Look for useful details that disappeared.
-4. Open **Can you use this idea in a different project?** Choose a prompt for a new scenario. Each choice explains which mistake the suggested check would catch or miss.
+4. Open **Can you use this idea in a different project?** Try a sentence of your own. **Copy for a hint** includes only the new scenario and your new sentence. Reveal three possible prompts to see which mistakes each would catch or miss. The public challenge link includes no drafts.
 
 For personal feedback, select **Copy both for Diff Mentor**. Paste the result after `$diff-mentor` or `/diff-mentor`. The agent can point out a useful detail you added or a requirement you accidentally dropped. Drafts stay in this tab until you reload or close it.
 

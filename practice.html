@@ -64,7 +64,9 @@ input[type=checkbox] { flex-shrink:0; width:18px; height:18px; margin:4px 0 0; a
 #review h2 { scroll-margin:20px }
 #transfer { border-top:1px solid var(--line); padding-top:18px; margin-top:24px }
 #transfer h3 { margin-top:12px }
-#options { display:grid; gap:8px }
+#transferDraft { min-height:92px }
+#transfer a { color:var(--accent); font-weight:600 }
+#options { margin-top:12px; display:grid; gap:8px }
 #options button { text-align:left; padding:13px 15px; line-height:1.5 }
 #options button.retry { background:#fff4df; color:#75410e; border-color:#d09a59 }
 #explanation { margin:14px 0 0; max-width:74ch }
@@ -180,8 +182,17 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
     <details id="transfer">
       <summary>Can you use this idea in a different project?</summary>
       <h3 id="question"></h3>
-      <div id="options" role="group" aria-labelledby="question"></div>
-      <p id="explanation" role="status"></p>
+      <label for="transferDraft">Try your own sentence first (optional)</label>
+      <textarea id="transferDraft" placeholder="What should the agent check here?"></textarea>
+      <button id="transferCoach" hidden>Copy for a hint</button>
+      <p role="status" id="transferStatus" class="hint"></p>
+      <textarea id="transferManual" aria-label="Hint request to copy" hidden readonly></textarea>
+      <details id="choices">
+        <summary>Show three possible prompts</summary>
+        <div id="options" role="group" aria-labelledby="question"></div>
+        <p id="explanation" role="status"></p>
+      </details>
+      <p class="hint"><a id="challengeLink" target="_blank" rel="noopener noreferrer">Open this challenge on GitHub</a> · The link contains no drafts.</p>
     </details>
     <div class="actions">
       <button id="revise">Revise my draft</button>
@@ -199,6 +210,7 @@ const cases = [
   {
     name: "Cart totals",
     transfer: {
+      slug: "hotel-bill",
       question: "A hotel charges $60 for one night and still shows $60 for three. Which request would catch that mistake?",
       options: [
         {
@@ -245,6 +257,7 @@ const cases = [
   {
     name: "Search results",
     transfer: {
+      slug: "weather",
       question: "A weather app shows rain for Paris after you switch to Rome. Which check exposes an old response taking over?",
       options: [
         {
@@ -294,6 +307,7 @@ const cases = [
   {
     name: "Title matching",
     transfer: {
+      slug: "product-codes",
       question: "A product code AB-42 fails to match “ ab-42 ”. Which check reveals whether the problem is spaces, letter case or both?",
       options: [
         {
@@ -350,6 +364,7 @@ const cases = [
   {
     name: "Habit history",
     transfer: {
+      slug: "attendance",
       question: "An attendance app should let a teacher change one student’s record without affecting a classmate. Which prompt tests that boundary?",
       options: [
         {
@@ -413,6 +428,7 @@ const cases = [
     technical: "Responsive layouts adapt to the space available. Here the title can wrap onto more lines and the button can move below it. A shorter card might save space but cut off the part of the name that distinguishes two products.",
     extension: "Test short and long names at the narrowest supported width. Confirm the full name remains readable, the button works and the row fits without horizontal scrolling. Repeat with larger text.",
     transfer: {
+      slug: "downloads",
       question: "On a phone, long filenames hide Download. People need the complete filename to choose the correct report. Which request covers both needs?",
       options: [
         { text: "Shorten long names with dots so Download always fits.", reason: "Two reports may differ only at the end of their names. This protects the action but hides the difference." },
@@ -512,6 +528,41 @@ function offerTransfer(item, draft) {
   const explanation = get("explanation");
   get("transfer").open = false;
   get("question").textContent = item.question;
+  get("choices").open = false;
+  get("challengeLink").href = "https://github.com/aayushackr/diff-mentor/blob/main/CHALLENGES.md#" + item.slug;
+  const field = get("transferDraft");
+  const hint = get("transferCoach");
+  const status = get("transferStatus");
+  const manual = get("transferManual");
+  field.value = draft.transferText || "";
+  field.oninput = () => {
+    draft.transferText = field.value;
+    hint.hidden = !field.value.trim();
+    status.textContent = "";
+    manual.hidden = true;
+    manual.value = "";
+  };
+  field.oninput();
+  hint.onclick = async () => {
+    const attempt = field.value.trim();
+    if (!attempt) return;
+    const request = [
+      "Coach my practice attempt in the language of my draft. Give one hint if a detail is missing. If it works, explain why. No rewrite.",
+      evidenceNotice, quoteEvidence("Exercise", item.question), quoteEvidence("My draft", attempt)
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(request);
+      if (drafts[active] === draft && field.value.trim() === attempt) {
+        status.textContent = "Copied this exercise and your sentence. Paste after $diff-mentor or /diff-mentor.";
+      }
+    } catch {
+      if (drafts[active] !== draft || field.value.trim() !== attempt) return;
+      manual.hidden = false;
+      manual.value = request;
+      manual.select();
+      status.textContent = "Copy the selected request and paste it after $diff-mentor or /diff-mentor.";
+    }
+  };
   options.replaceChildren();
   explanation.textContent = "";
 
