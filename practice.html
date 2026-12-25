@@ -198,6 +198,14 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
         <details id="depth"><summary id="term"></summary><p id="technical"></p><blockquote id="extension"></blockquote></details>
       </div>
     </div>
+    <details id="lesson">
+      <summary>Keep the lesson</summary>
+      <p class="hint">Copy these three lines to your notes. To practice again, paste them after $diff-mentor or /diff-mentor and ask for a fresh situation. Your drafts stay out of this card.</p>
+      <blockquote id="lessonText" class="prompt"></blockquote>
+      <button id="copyLesson">Copy lesson card</button>
+      <p id="lessonStatus" role="status" class="hint"></p>
+      <textarea hidden readonly id="lessonManual" aria-label="Lesson card to copy"></textarea>
+    </details>
     <details id="transfer">
       <summary>Can you use this idea in a different project?</summary>
       <h3 id="question"></h3>
@@ -228,6 +236,7 @@ const get = id => document.getElementById(id);
 const cases = [
   {
     name: "Cart totals",
+    card: ["A total stays the same when a quantity changes.","What should one unit cost, and what should several cost?","Change one to three and back. Verify both totals and keep other items unchanged."],
     transfer: {
       slug: "hotel-bill",
       question: "A hotel charges $60 for one night and still shows $60 for three. Which request would catch that mistake?",
@@ -275,6 +284,7 @@ const cases = [
   },
   {
     name: "Search results",
+    card: ["Several requests can finish in a different order.","Which result belongs on screen after the user changes their mind?","Make the older reply arrive last. Check that it cannot replace the current result."],
     transfer: {
       slug: "weather",
       question: "A weather app shows rain for Paris after you switch to Rome. Which check exposes an old response taking over?",
@@ -325,6 +335,7 @@ const cases = [
   },
   {
     name: "Title matching",
+    card: ["Two inputs should count as the same thing.","Which differences may I ignore and which must still matter?","Vary one difference at a time, then combine them. Include one pair that must stay distinct."],
     transfer: {
       slug: "product-codes",
       question: "A product code AB-42 fails to match “ ab-42 ”. Which check reveals whether the problem is spaces, letter case or both?",
@@ -382,6 +393,7 @@ const cases = [
   },
   {
     name: "Habit history",
+    card: ["Changing one record could affect a neighbor.","Which record should stay untouched?","Set up two records. Edit one and verify both outcomes."],
     transfer: {
       slug: "attendance",
       question: "An attendance app should let a teacher change one student’s record without affecting a classmate. Which prompt tests that boundary?",
@@ -446,6 +458,7 @@ const cases = [
     term: "Go deeper · Responsive layout",
     technical: "Responsive layouts adapt to the space available. Here the title can wrap onto more lines and the button can move below it. A shorter card might save space but cut off the part of the name that distinguishes two products.",
     extension: "Test short and long names at the narrowest supported width. Confirm the full name remains readable, the button works and the row fits without horizontal scrolling. Repeat with larger text.",
+    card: ["Long content competes with an action on a small screen.","What must stay readable and what must I still be able to do?","Try realistic long text at a narrow width. Read the distinguishing detail and use the action without scrolling sideways."],
     transfer: {
       slug: "downloads",
       question: "On a phone, long filenames hide Download. People need the complete filename to choose the correct report. Which request covers both needs?",
@@ -709,6 +722,10 @@ function compareDraft() {
   draft.compared = true;
   updateProgress();
   const current = cases[active];
+  get("lesson").open = false;
+  get("lessonStatus").textContent = "";
+  get("lessonManual").hidden = true;
+  get("lessonText").textContent = current.card.map((line,i) => ["When","Ask","Check"][i] + " · " + line).join("\n");
   offerTransfer(current.transfer, draft);
   if (revised) {
     showEdits(draft.firstText, draft.text, get("firstWords"), get("yourWords"), get("reviewNote"));
@@ -908,6 +925,20 @@ get("coach").onclick = async () => {
     manual.value = request;
     manual.select();
     get("coachStatus").textContent = "Copy the selected text and paste it after $diff-mentor or /diff-mentor.";
+  }
+};
+get("copyLesson").onclick = async () => {
+  const lesson = get("lessonText").textContent;
+  try {
+    await navigator.clipboard.writeText(lesson);
+    if (get("lessonText").textContent === lesson) get("lessonStatus").textContent = "Lesson card copied.";
+  } catch {
+    if (get("lessonText").textContent !== lesson) return;
+    const manual = get("lessonManual");
+    manual.hidden = false;
+    manual.value = lesson;
+    manual.select();
+    get("lessonStatus").textContent = "Use your device’s Copy command on the selected card.";
   }
 };
 get("revise").onclick = () => get("draft").focus();

@@ -114,6 +114,24 @@ For Claude Code, start with `/diff-mentor`. Tailor the rest to your situation.
 
 **Switching chats?** Ask for a starting note before editing. Bring it into your next chat with any relevant earlier files or screenshots. It records your brief, the starting revision when available and relevant work outside that commit. Keep the original files for exact comparisons.
 
+## Take one habit to your next project
+
+Ask “Give me a lesson card for next time.” You can also open **Keep the lesson** after a practice comparison. A card leaves out your project details.
+
+> **When** · Changing one record could affect a neighbor.
+>
+> **Ask** · Which record should stay untouched?
+>
+> **Check** · Set up two records. Edit one and verify both outcomes.
+
+Save those three lines in your own notes. Paste them into a later chat with `$diff-mentor` or `/diff-mentor` and one of these requests.
+
+- “Give me a new practice situation for this card. Let me try first.”
+- “Did I apply this idea in my new draft? Tell me which words show it.”
+- “The new feature edits a whole group. Does this check still make sense?”
+
+The last question matters. For a group edit, change two selected records and check a third *unselected* record. The habit carries over even though the example changes.
+
 ## What the skill can verify
 
 The [coaching instructions](diff-mentor/SKILL.md) use evidence from your conversation and [project comparison](diff-mentor/references/comparisons.md). A diff can show what changed. Follow-ups help distinguish an unclear brief from a missed instruction or a decision made later. The skill avoids guessing how much time you saved.

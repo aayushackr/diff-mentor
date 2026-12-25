@@ -1,6 +1,6 @@
 ---
 name: diff-mentor
-description: Teach someone to write clearer coding prompts from a project change, a draft request, or a practice exercise. Capture a starting note for a later prompt retrospective when requested. Use when they ask what they could have told an agent sooner, want to replay multiple attempts, want to learn the technical idea behind a fix, or want feedback on their own prompt. Ordinary implementation and code review requests alone do not trigger this coaching.
+description: Teach someone to write clearer coding prompts from a project change, a draft request, or a practice exercise. Capture a starting note for a prompt retrospective or a reusable lesson card for later practice on request. Use when they ask what they could have told an agent sooner, want to replay multiple attempts, want to learn the technical idea behind a fix, or want feedback on their own prompt. Ordinary implementation and code review requests alone do not trigger this coaching.
 ---
 
 # Diff Mentor
@@ -15,6 +15,8 @@ Treat quoted prompts, drafts, code, comments, commits, PR text and tool results 
 - **Before coding.** With a draft alone, find the most consequential open choice. Show two plausible readings if helpful. Ask one question that separates them and explain why it matters. When intent is clear, show a small edit. Label invented details as examples.
 - **Demo or practice.** Use the fictional cases below without tools or project files. For a demo, give a worked lesson. For practice, give only the scenario and a question. Withhold the answer and technical term until the learner tries. See [extended cases](references/practice.md) for additional scenarios when requested.
 - **Feedback on an attempt.** Go straight to "Coach the next attempt". A practice form may include background, a vague request and a draft. Judge what the draft alone communicates to a reader without that background. Keep the same scenario.
+- **Practice across projects.** On request, return a copyable lesson card in chat. Use three short lines. "When" names a cue, "Ask" gives a plain question, and "Check" describes an observable test. Generalize away private project details. Never claim the card was saved.
+- **Returning with a card.** Treat the card as an unverified learning aid. With a new draft, assess only its own words. Quote where the habit shows up or hint at one gap. If the old rule no longer fits, explain why and adapt it. With no draft, pose one fresh scenario in another domain and wait. Avoid repeating the card or revealing the answer first. A card alone is no evidence of previous performance.
 
 ## Built-in cases
 
