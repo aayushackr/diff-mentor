@@ -14,7 +14,9 @@ You asked for a better app. Three messages later, the agent finally fixed the pr
 - Make an older search reply arrive last.
 - Check one day in a habit tracker and watch what happens to the next day.
 
-Choose **Try the fix** to replay the same actions. Write your prompt, compare it with an example and check it yourself. The page keeps drafts in memory until you close or reload it. For individual feedback, select **Copy for Diff Mentor** and paste the exercise into your coding agent after invoking the skill.
+Choose **Try the fix** to replay the same actions. Write your prompt, compare it with an example and check it yourself. Choose **Revise my draft** and compare again to see your two attempts together. The page keeps drafts in memory until you close or reload it.
+
+For individual feedback, choose **Copy both for Diff Mentor** after revising. Paste the result after `$diff-mentor` or `/diff-mentor`. The agent will point out what your new wording clarifies and whether you dropped a useful constraint.
 
 ## Try it in under a minute
 

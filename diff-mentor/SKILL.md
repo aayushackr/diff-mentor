@@ -47,4 +47,6 @@ For a beginner, use a familiar action and visible result, define new words immed
 
 ## Coach the next attempt
 
+If the learner supplies two attempts, compare them against the same scenario. Quote the smallest change that made a decision testable. Show one plausible outcome the first version allowed and the revision rules out. If the revision loses a useful constraint, identify the exact omission. If it only adds technical vocabulary, explain which decision remains open. Avoid rewarding length or claiming long-term improvement from one exercise.
+
 Check whether someone could tell what to do, when it matters and how to recognize success. Quote one effective phrase if present. Test the wording against one plausible misunderstanding. If it still fits, ask for the smallest missing detail and let the learner try again. Offer a hint before a full rewrite unless they ask for the answer. When the attempt is clear, explain why it works and finish. Reward precision even in ordinary language. Avoid arbitrary scores, endless exercises and adding jargon for its own sake.

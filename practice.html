@@ -97,11 +97,16 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
     <h2 id="reviewTitle" tabindex="-1">Check your wording</h2>
     <div class="grid">
       <div>
-        <h3>Your version</h3>
+        <div id="firstAttempt" hidden>
+          <h3>First attempt</h3>
+          <p id="firstWords" class="prompt"></p>
+        </div>
+        <h3 id="versionTitle">Your version</h3>
         <p id="yourWords" class="prompt"></p>
         <p class="hint">Tick each detail your draft already covers.</p>
         <div id="checks"></div>
         <p id="feedback" aria-live="polite"></p>
+        <p id="changes" class="hint" hidden></p>
       </div>
       <div>
         <h3>One possible version</h3>
@@ -118,7 +123,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
     <p class="hint" role="status" id="coachStatus"></p>
     <textarea hidden readonly id="manual" aria-label="Coaching request to copy"></textarea>
   </section>
-  <footer>Offline practice · Your drafts stay in this tab until you reload or close it. Feedback uses your own checklist. Copy a draft into Diff Mentor for individual coaching.</footer>
+  <footer>Offline practice · Your drafts stay in this tab until you reload or close it. Feedback uses your own checklist. Revisions keep your first compared draft. Copy into Diff Mentor for individual coaching.</footer>
 </main>
 <script>
 const get = id => document.getElementById(id);
@@ -216,7 +221,13 @@ const cases = [
     }
   }
 ];
-const drafts = cases.map(() => ({text:"", checks:[], compared:false}));
+const drafts = cases.map(() => ({
+  text: "",
+  firstText: "",
+  firstChecks: [],
+  checks: [],
+  compared: false
+}));
 let active = 0;
 let fixed = false;
 let renderExample;
@@ -260,6 +271,11 @@ function choose(index) {
 
 function updateFeedback() {
   const missing = cases[active].checks.find((_, i) => !drafts[active].checks[i]);
+  const draft = drafts[active];
+  const additions = cases[active].checks.filter((_, i) => draft.checks[i] && !draft.firstChecks[i]);
+  const changed = draft.firstText !== draft.text;
+  get("changes").hidden = !changed || additions.length === 0;
+  get("changes").textContent = "Newly checked in this revision · " + additions.join(" ");
   get("feedback").textContent = missing
     ? "First unchecked detail · " + missing
     : "You covered all three details. Could someone verify the result from your words alone?";
@@ -274,6 +290,12 @@ function compareDraft() {
   }
   get("coachStatus").textContent = "";
   get("manual").hidden = true;
+  if (!draft.firstText) draft.firstText = draft.text;
+  const revised = draft.firstText !== draft.text;
+  get("firstAttempt").hidden = !revised;
+  get("coach").textContent = revised ? "Copy both for Diff Mentor" : "Copy for Diff Mentor";
+  get("firstWords").textContent = draft.firstText;
+  get("versionTitle").textContent = revised ? "Your revision" : "Your version";
   draft.compared = true;
   updateProgress();
   const current = cases[active];
@@ -288,7 +310,11 @@ function compareDraft() {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = Boolean(draft.checks[i]);
-    box.onchange = () => { draft.checks[i] = box.checked; updateFeedback(); };
+    box.onchange = () => {
+      draft.checks[i] = box.checked;
+      if (draft.firstText === draft.text) draft.firstChecks[i] = box.checked;
+      updateFeedback();
+    };
     label.append(box, text);
     get("checks").append(label);
   });
@@ -305,7 +331,10 @@ cases.forEach((item, i) => {
   get("cases").append(button);
 });
 get("draft").oninput = event => {
-  drafts[active] = {text:event.target.value, checks:[], compared:false};
+  const draft = drafts[active];
+  draft.text = event.target.value;
+  draft.checks = draft.text === draft.firstText ? [...draft.firstChecks] : [];
+  draft.compared = false;
   get("review").hidden = true;
   get("status").textContent = "";
   updateProgress();
@@ -328,15 +357,21 @@ get("copy").onclick = async () => {
 get("compare").onclick = compareDraft;
 get("coach").onclick = async () => {
   const item = cases[active];
+  const draft = drafts[active];
+  const revised = draft.firstText !== draft.text;
   const request = [
-    "Use Diff Mentor to coach my practice attempt. Give me a hint before rewriting it.",
+    revised
+      ? "Use Diff Mentor to compare my two attempts. What became clearer? Give me one hint if a decision is still missing."
+      : "Use Diff Mentor to coach my practice attempt. Give me a hint before rewriting it.",
     "Exercise: " + item.context,
     "Original request: " + item.original,
-    "My draft: " + drafts[active].text
+    revised
+      ? "First attempt: " + draft.firstText + "\nRevision: " + draft.text
+      : "My draft: " + draft.text
   ].join("\n");
   try {
     await navigator.clipboard.writeText(request);
-    get("coachStatus").textContent = "Copied the case and your draft. Paste after $diff-mentor in Codex or /diff-mentor in Claude Code.";
+    get("coachStatus").textContent = "Copied the case and displayed drafts. Paste after $diff-mentor in Codex or /diff-mentor in Claude Code.";
   } catch {
     const manual = get("manual");
     manual.hidden = false;
