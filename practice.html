@@ -35,6 +35,12 @@ article,section { min-width:0; padding:clamp(18px,3vw,30px); border:1px solid va
 .tag { color:var(--accent); font:700 12px/1.5 ui-monospace,monospace; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:14px }
 .sim { margin:20px 0; padding:18px; border-radius:13px; background:#f2f5f2; border:1px solid #e0e7e2 }
 .sim .row { margin:10px 0 }
+.product { max-width:300px; margin:14px auto; padding:14px; background:#fffaf1; color:#522d1d; border:1px solid #ddc9ab; border-radius:12px; overflow-x:auto; display:flex; align-items:center; gap:12px; justify-content:space-between }
+.product span { white-space:nowrap; font:600 18px/1.35 Georgia,serif }
+.product button { background:#783710; color:white; flex:none; border:0 }
+.product.wrap { flex-wrap:wrap }
+.product.wrap span { white-space:normal; overflow-wrap:anywhere }
+.product:focus-visible { outline:3px solid #096752 }
 .sim strong { font-size:20px }
 button:disabled { cursor:default; opacity:.55 }
 #feedback { margin-top:12px; color:var(--accent) }
@@ -78,7 +84,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
 <body>
 <header>
   <div class="brand"><span class="mark" aria-hidden="true">−+</span>Diff Mentor</div>
-  <small id="progress" aria-live="polite">0 of 4 compared</small>
+  <small id="progress" aria-live="polite">0 of 5 compared</small>
 </header>
 <main>
   <h1>What would you tell the agent?</h1>
@@ -389,6 +395,48 @@ const cases = [
       for (const id of ["mon","tue"]) {
         get(id).onclick = () => { actions.push(id); render(); };
       }
+      render();
+      return render;
+    }
+  },
+  {
+    name: "Mobile layout",
+    title: "Where did Buy go?",
+    task: "Switch to the long name. Can you read it all and reach Buy without scrolling sideways? This is a simulated shop.",
+    original: "Make the page look professional.",
+    context: "On a narrow phone, a long product name pushes Buy off the right edge. Both the complete name and Buy must fit without scrolling sideways.",
+    hint: "Which content makes the layout break? What must a shopper still be able to do?",
+    checks: ["Describe a narrow screen and a long name.", "Keep the complete product name readable.", "Make Buy reachable without horizontal scrolling."],
+    example: "On a narrow phone, show the full product name even when it takes several lines. I should be able to tap Buy without scrolling sideways.",
+    why: "A shorter label or a new font could look polished and still hide important details. Your prompt can protect both the name and the action.",
+    term: "Go deeper · Responsive layout",
+    technical: "Responsive layouts adapt to the space available. Here the title can wrap onto more lines and the button can move below it. A shorter card might save space but cut off the part of the name that distinguishes two products.",
+    extension: "Test short and long names at the narrowest supported width. Confirm the full name remains readable, the button works and the row fits without horizontal scrolling. Repeat with larger text.",
+    transfer: {
+      question: "On a phone, long filenames hide Download. People need the complete filename to choose the correct report. Which request covers both needs?",
+      options: [
+        { text: "Shorten long names with dots so Download always fits.", reason: "Two reports may differ only at the end of their names. This protects the action but hides the difference." },
+        { text: "Make the file list responsive and modern.", reason: "A responsive page can still hide the name. Say what the reader must see and do." },
+        { text: "On a narrow phone, show two long filenames that differ at the end. Let me read each full name and download the right file without scrolling sideways.", reason: "The similar filenames make truncation easy to spot. The download action checks that the layout still works.", correct: true }
+      ]
+    },
+    view: '<div class="actions"><button id="shortName">Short name</button><button id="longName">Long name</button></div><div class="product" id="product" tabindex="0" role="group" aria-label="Shop preview"><span id="productName"></span><button id="buyDemo">Buy</button></div><small id="productResult" aria-live="polite"></small>',
+    setup() {
+      let long = false;
+      const row = get("product");
+      function render() {
+        get("shortName").setAttribute("aria-pressed", String(!long));
+        get("longName").setAttribute("aria-pressed", String(long));
+        get("productName").textContent = long ? "Dark Chocolate and Roasted Hazelnut Celebration Cake" : "Cake";
+        row.classList.toggle("wrap", fixed);
+        row.scrollLeft = 0;
+        get("productResult").textContent = row.scrollWidth > row.clientWidth
+          ? "Part of this row is off-screen. Scroll the preview sideways to see it."
+          : "The name and Buy fit within the preview.";
+      }
+      get("shortName").onclick = () => { long = false; render(); };
+      get("longName").onclick = () => { long = true; render(); };
+      get("buyDemo").onclick = () => { get("productResult").textContent = "You reached Buy. This demo placed no order."; };
       render();
       return render;
     }

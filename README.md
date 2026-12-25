@@ -52,7 +52,7 @@ The same question helps with other projects. If the map on a restaurant website 
 
 ## Practice in your browser
 
-[Download the ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html). Try a cart, overlapping search replies, title matching or a habit tracker. The page works offline.
+[Download the ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html). Try a cart, overlapping search replies, title matching, a habit tracker or a mobile shop layout. The page works offline.
 
 1. Trigger the problem and choose **Try the fix** to replay the same actions.
 2. Write your prompt. Compare it with an example and check which details you included.
