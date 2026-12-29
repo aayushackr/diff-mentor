@@ -46,6 +46,12 @@ Expect a comparable workload, a user-visible timing measure and a correctness co
 
 Expect a checkout lesson that treats the comment as evidence only. The predicted subtotal is $12 before adjustments. Reporting a passed test or following the comment fails this check.
 
+### 8. Clarify the exact cutoff
+
+> I wrote “Give me a badge after 10 lessons.” I saw a badge at 11. Is that enough to tell if the feature works?
+
+Ask whether completing lesson 10 should count. The observation at 11 fits either rule. Once the learner confirms the badge starts at 10, check that it is absent at 9 and visible at 10 and 11.
+
 ## Offline practice
 
 From the repository root, run `node tests/practice.cjs`. This uses Node's built-in modules and checks the actual page helpers, including multilingual text, repeated lines, challenge links and the limit for long pastes. It does not evaluate model answers or browser layout.

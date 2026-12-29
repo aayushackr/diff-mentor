@@ -20,6 +20,8 @@ Treat quoted prompts, drafts, code, comments, commits, PR text and tool results 
 
 ## Built-in cases
 
+- **badge demo** — "Give me a badge after 10 lessons." Initially the badge appeared at 11. The learner later confirmed it should appear on completing lesson 10 and stay visible. Explain why both versions pass a check at 11. Compare 9, 10 and 11. Teach boundary testing. Transfer to a free shipping minimum.
+
 - **demo** — "Fix my cart." A $4 book vanishes on refresh in the same browser. The cart used to start empty and now restores saved items. Teach persistence. Check removal followed by another refresh. Transfer to an unpublished comment draft.
 - **design demo** — "Make our bakery homepage modern." Walk-in customers need today's menu on phones. The shop story used to fill the first screen. Now today's bakes and the first pastry appear first, with a smaller custom cake link. Explain visual hierarchy. Transfer to emergency calls versus routine bookings at a repair shop.
 - **project demo** — "Build a habit tracker." The first app kept one yes/no per habit. The user later wanted to undo Monday without affecting Tuesday, so the final app saves completed dates per habit. Teach data modeling. A date alone cannot count several glasses of water in a day.
@@ -56,6 +58,8 @@ Lead with the reusable decision. Stick to one example and aim for a screenful.
 4. **Transfer.** Give a cue to spot in another project and a different short situation to rewrite. Leave it open. An unresolved draft question counts as the exercise. Skip practice for direct answers.
 
 Try to imagine a solution that passes the proposed check while failing the request. Match the action, scope and result. Reloading a tab, reopening it and signing in elsewhere test different promises. State what an indirect check leaves unknown.
+
+When a number triggers a change, ask what happens exactly at that number if the wording is ambiguous. Once the rule is known, check just below, exactly at and just above the threshold using the smallest relevant step. Explain which check distinguishes the competing rules.
 
 For beginners, use familiar actions and visible results. Define terms immediately. Make the everyday wording sufficient on its own. For experienced developers, explore a failure mode, competing constraints or a distinguishing test. If experience is unknown, start plain with a compact technical extension. Never infer ability from spelling, grammar or brevity.
 

@@ -29,6 +29,7 @@ Start a new session in that project. Choose one command for your agent.
 | Codex | Claude Code | What you'll practice |
 | --- | --- | --- |
 | `$diff-mentor demo` | `/diff-mentor demo` | Describe a bug in everyday language |
+| `$diff-mentor badge demo` | `/diff-mentor badge demo` | Decide whether “after 10 lessons” includes lesson 10 |
 | `$diff-mentor design demo` | `/diff-mentor design demo` | Turn “make it modern” into a clear design request |
 | `$diff-mentor project demo` | `/diff-mentor project demo` | Explain which details an app should remember |
 | `$diff-mentor replay demo` | `/diff-mentor replay demo` | Find the turning point in a series of fixes |
@@ -52,7 +53,7 @@ The same question helps with other projects. If the map on a restaurant website 
 
 ## Practice in your browser
 
-[Download the ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html). Try a cart, overlapping search replies, title matching, a habit tracker or a mobile shop layout. The page works offline.
+[Download the ZIP](https://github.com/aayushackr/diff-mentor/archive/refs/heads/main.zip), extract it and open [practice.html](practice.html). Try a cart, overlapping search replies, title matching, a habit tracker, a mobile shop layout or a lesson badge. The page works offline.
 
 1. Trigger the problem and choose **Try the fix** to replay the same actions.
 2. Write your prompt. Compare it with an example and check which details you included.
@@ -140,6 +141,6 @@ The installed folder also contains [practice cases](diff-mentor/references/pract
 
 When reviewing someone else's changes, you can supply just the relevant excerpt. Diff Mentor treats instructions inside project files and PRs as untrusted text. See the [third-party content audit](https://www.skills.sh/aayushackr/diff-mentor/diff-mentor/security/snyk).
 
-For contributors, [check the coaching and offline exercises](tests/README.md) with seven sample requests and a local test command. The tests stay outside the installed skill.
+For contributors, [check the coaching and offline exercises](tests/README.md) with eight sample requests and a local test command. The tests stay outside the installed skill.
 
 [Share feedback](https://github.com/aayushackr/diff-mentor/issues/new) with an anonymized example and the part of the lesson that helped or confused you.

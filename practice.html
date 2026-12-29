@@ -90,7 +90,7 @@ footer { padding:26px 0; color:var(--muted); font-size:13px }
 <body>
 <header>
   <div class="brand"><span class="mark" aria-hidden="true">−+</span>Diff Mentor</div>
-  <small id="progress" aria-live="polite">0 of 5 compared</small>
+  <small id="progress" aria-live="polite">0 of 6 compared</small>
 </header>
 <main>
   <h1>What would you tell the agent?</h1>
@@ -487,6 +487,44 @@ const cases = [
       get("longName").onclick = () => { long = true; render(); };
       get("buyDemo").onclick = () => { get("productResult").textContent = "You reached Buy. This demo placed no order."; };
       render();
+      return render;
+    }
+  },
+  {
+    name: "Lesson badge",
+    title: "A badge one lesson late",
+    task: "The badge should appear when you finish lesson 10. Compare the two versions at 11 lessons first, then try 10 and 9.",
+    original: "Give me a badge after 10 lessons.",
+    context: "A badge first appears at 11 completed lessons. It should appear on completing lesson 10 and stay visible afterward.",
+    hint: "Both versions show a badge at 11. At which count do they disagree?",
+    checks: ["State exactly when the badge first appears.", "Check that 9 lessons are too few.", "Check that the badge stays visible at 11."],
+    example: "Show no badge at 9 completed lessons. Award it when I finish lesson 10 and keep it visible at 11 and beyond.",
+    why: "Someone could read “after 10” as “more than 10”. Checking 11 alone would let both versions pass. Checking 10 settles the question.",
+    term: "Go deeper · Boundary testing",
+    technical: "Boundary testing checks where a rule changes. More than 10 means > 10. At least 10 means ≥ 10. The two rules agree at 9 and 11 but disagree at 10.",
+    extension: "Also try a rule that shows the badge only at exactly 10. Which check would catch it?",
+    card: ["A number changes what the user gets.","Does the exact threshold count?","Check one step below, exactly at the threshold and one step above."],
+    transfer: {
+      slug: "free-shipping",
+      question: "Shipping is free for orders of at least $50. Which check catches a store that charges shipping on exactly $50?",
+      options: [
+        {text:"Charge shipping at $49.99 and waive it at $50.01.", reason:"Both rules pass those checks. Try the exact minimum."},
+        {text:"Charge shipping at $49.99 and waive it at both $50 and $50.01.", reason:"The $50 check catches the extra charge. The other two checks cover both sides of the minimum.", correct:true},
+        {text:"Use precise currency calculations and verify that shipping is free at $60.", reason:"Accurate arithmetic can still use the wrong cutoff. Both rules waive shipping at $60."}
+      ]
+    },
+    view: '<div class="actions" role="group" aria-label="Completed lessons"><button id="count9">9 lessons</button><button id="count10">10 lessons</button><button id="count11">11 lessons</button></div><hr><strong id="badgeResult" aria-live="polite"></strong>',
+    earned(count, corrected) {
+      return corrected ? count >= 10 : count > 10;
+    },
+    setup() {
+      let selected = 11;
+      const counts = [9, 10, 11];
+      const render = () => {
+        for (const count of counts) get("count" + count).setAttribute("aria-pressed", String(selected === count));
+        get("badgeResult").textContent = selected + " completed · " + (this.earned(selected, fixed) ? "Badge earned" : "No badge");
+      };
+      for (const count of counts) get("count" + count).onclick = () => { selected = count; render(); };
       return render;
     }
   }

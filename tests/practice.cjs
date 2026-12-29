@@ -26,6 +26,9 @@ vm.runInContext([
   "this.exercises = cases"
 ].join("\n"), context);
 const { exercises, words, alignWords, compareLines, quoteEvidence } = context;
+const badge = exercises.find(item => item.name === "Lesson badge");
+assert.deepEqual([9, 10, 11].map(n => badge.earned(n, false)), [false, false, true]);
+assert.deepEqual([9, 10, 11].map(n => badge.earned(n, true)), [false, true, true]);
 
 const challenges = read("CHALLENGES.md");
 const anchors = [...challenges.matchAll(/^## (.+)$/gm)].map(m => m[1].toLowerCase().replaceAll(" ", "-"));

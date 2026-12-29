@@ -1,8 +1,8 @@
-# Five one-minute prompting challenges
+# Six one-minute prompting challenges
 
 Pick a bug. Write one sentence you would send to a coding agent, then open the answer. If your sentence would catch the same mistake, it works even if your words are different.
 
-[Hotel bill](#hotel-bill) · [Weather](#weather) · [Product codes](#product-codes) · [Attendance](#attendance) · [Downloads](#downloads)
+[Hotel bill](#hotel-bill) · [Weather](#weather) · [Product codes](#product-codes) · [Attendance](#attendance) · [Downloads](#downloads) · [Free shipping](#free-shipping)
 
 ## Hotel bill
 
@@ -76,6 +76,21 @@ Pick a bug. Write one sentence you would send to a coding agent, then open the a
 **Why it works** — Cutting off the ends could make the button fit while hiding which file you’re choosing. Your example protects the decision and the action.
 
 **Technical idea** — A *responsive layout* adapts to available space. Letting text wrap is one option. Try larger text too, since a layout that works at the default size can still hide the button.
+
+</details>
+
+## Free shipping
+
+**“Fix shipping fees.”** A shop promises free shipping on orders of at least $50. A $51 order ships free, but a $50 order still gets charged. Which three amounts would you tell the agent to check?
+
+<details>
+<summary>Compare your sentence</summary>
+
+> Charge shipping at $49.99. Waive it at exactly $50 and at $50.01.
+
+**Why it works** — “More than $50” and “at least $50” agree on both sides. Only the exact $50 check distinguishes them.
+
+**Technical idea** — *Boundary testing* checks the point where a rule changes. For prices in cents, use a one-cent step. For a count of lessons, use one lesson.
 
 </details>
 
